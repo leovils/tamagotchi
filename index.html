@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<title>Coruja do Grimório · MTPQI</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Coruja">
+<meta name="description" content="Familiar de estudo da disciplina MTPQI — nutra a coruja respondendo questões dos Reinos.">
+<style id="pwa-style">
+  .install-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));
+    z-index:30;display:none;align-items:center;gap:8px;cursor:pointer;
+    background:linear-gradient(135deg,#ffd700,#d4a017 60%,#b8870f);color:#1a1208;border:none;
+    padding:11px 18px;border-radius:30px;font-family:'Cinzel',serif;font-weight:700;font-size:13px;
+    letter-spacing:.05em;box-shadow:0 8px 26px rgba(212,160,23,.4),inset 0 1px 0 rgba(255,255,255,.4);
+    animation:installIn .4s ease;}
+  .install-pill.show{display:inline-flex;}
+  .install-pill .x{margin-left:4px;opacity:.6;font-weight:400;}
+  @keyframes installIn{from{opacity:0;transform:translateX(-50%) translateY(10px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d1117; --bg2:#1a1410;
+    --panel:#1f1a14; --panel2:#15120e;
+    --gold:#d4a017; --gold-lum:#ffd700; --gold-dim:#7a6320;
+    --txt:#e2e8f0; --txt2:#9ca3af; --txt3:#6b7280;
+    --border:#2d2418;
+    --odin:#74b9ff; --thor:#e74c3c;
+    --acerto:#2ecc71; --erro:#c0392b; --aten:#f39c12;
+    --r-rep:#b07cd6; --r-hip:#6fa8dc; --r-tt:#67c587;
+    --r-ano:#e0a458; --r-np:#5cc4b8; --r-reg:#d98ab0;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #1f1a14 0%, transparent 60%),
+      var(--bg);
+    color:var(--txt);
+    font-family:'DM Sans',system-ui,sans-serif;
+    min-height:100dvh;
+    line-height:1.45;
+    overflow-x:hidden;
+  }
+  .wrap{
+    max-width:480px;margin:0 auto;
+    padding:18px 18px calc(18px + env(safe-area-inset-bottom));
+    min-height:100dvh;display:flex;flex-direction:column;
+  }
+  /* header */
+  .eyebrow{
+    font-family:'Cinzel',serif;font-weight:600;
+    font-size:10px;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--gold);opacity:.8;text-align:center;
+  }
+  h1{
+    font-family:'Cinzel Decorative',serif;font-weight:700;
+    font-size:25px;letter-spacing:.02em;color:var(--gold-lum);
+    text-align:center;margin:4px 0 2px;
+    text-shadow:0 0 24px rgba(212,160,23,.25);
+  }
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:14px 0;}
+
+  /* OWL HERO */
+  .hero{
+    position:relative;display:flex;flex-direction:column;align-items:center;
+    padding:6px 0 2px;
+  }
+  .owl-stage{width:230px;height:230px;position:relative;}
+  .owl-stage svg{width:100%;height:100%;display:block;overflow:visible;}
+  @keyframes breathe{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-4px) scale(1.012);}}
+  @keyframes pulseFeather{0%,100%{opacity:.55;}50%{opacity:1;}}
+  @keyframes flare{0%{transform:scale(1);}40%{transform:scale(1.35);}100%{transform:scale(1);}}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1);}96%{transform:scaleY(.08);}}
+  .owl-core{transform-origin:center 62%;}
+  .owl-stage.anim .owl-core{animation:breathe 4.5s ease-in-out infinite;}
+  .owl-stage.anim .eye-lid{animation:blink 6s ease-in-out infinite;transform-origin:center;}
+  .feather.due{animation:pulseFeather 2.4s ease-in-out infinite;}
+  .feather.flare{animation:flare .6s ease-out;}
+
+  .owl-name{
+    font-family:'Cinzel',serif;font-weight:600;font-size:19px;
+    color:var(--txt);margin-top:8px;letter-spacing:.04em;
+  }
+  .owl-meta{font-size:12.5px;color:var(--txt2);margin-top:1px;letter-spacing:.02em;}
+  .owl-meta b{color:var(--gold);font-weight:600;}
+  .state-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:middle;}
+
+  /* vitality */
+  .vita{margin-top:14px;}
+  .vita-top{display:flex;justify-content:space-between;align-items:baseline;
+    font-family:'Cinzel',serif;font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--txt2);}
+  .vita-top b{color:var(--gold);font-size:13px;}
+  .vita-bar{height:9px;border-radius:6px;background:#0a0805;border:1px solid var(--border);
+    margin-top:6px;overflow:hidden;}
+  .vita-fill{height:100%;border-radius:6px;
+    background:linear-gradient(90deg,var(--gold-dim),var(--gold),var(--gold-lum));
+    transition:width .7s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 12px rgba(212,160,23,.5);}
+
+  /* primary action */
+  .feed-btn{
+    margin-top:18px;width:100%;border:none;cursor:pointer;
+    padding:16px;border-radius:14px;
+    font-family:'Cinzel',serif;font-weight:700;font-size:16px;letter-spacing:.06em;
+    color:#1a1208;
+    background:linear-gradient(135deg,var(--gold-lum),var(--gold) 55%,#b8870f);
+    box-shadow:0 6px 22px rgba(212,160,23,.32),inset 0 1px 0 rgba(255,255,255,.4);
+    transition:transform .12s ease,box-shadow .2s ease;
+  }
+  .feed-btn:active{transform:translateY(2px) scale(.99);box-shadow:0 2px 10px rgba(212,160,23,.3);}
+  .feed-sub{font-size:11px;font-family:'DM Sans';font-weight:500;letter-spacing:0;
+    color:var(--txt2);text-align:center;margin-top:8px;}
+
+  /* feathers / reinos */
+  .reinos-h{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--txt2);margin:20px 0 10px;text-align:center;}
+  .feather-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+  .fchip{
+    background:var(--panel2);border:1px solid var(--border);border-radius:12px;
+    padding:11px 8px 9px;text-align:center;position:relative;overflow:hidden;
+  }
+  .fchip .glyph{font-size:21px;line-height:1;display:block;margin-bottom:4px;
+    filter:drop-shadow(0 0 6px currentColor);}
+  .fchip .fname{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.03em;
+    color:var(--txt2);height:24px;display:flex;align-items:center;justify-content:center;}
+  .fchip .fbar{height:5px;border-radius:4px;background:#0a0805;margin-top:6px;overflow:hidden;}
+  .fchip .ffill{height:100%;border-radius:4px;transition:width .7s ease;}
+  .fchip.locked{opacity:.4;}
+  .fchip.locked .glyph{filter:none;color:var(--txt3)!important;}
+
+  /* footer */
+  .foot{margin-top:auto;padding-top:22px;text-align:center;
+    font-size:9.5px;color:var(--txt3);letter-spacing:.04em;line-height:1.6;}
+  .reset{background:none;border:none;color:var(--txt3);font-size:10px;
+    text-decoration:underline;cursor:pointer;margin-top:8px;font-family:'DM Sans';
+    letter-spacing:.04em;}
+  .guide-link{display:inline-block;margin-bottom:10px;font-family:'Cinzel',serif;
+    font-size:11.5px;letter-spacing:.06em;color:var(--gold);text-decoration:none;
+    padding:6px 14px;border:1px solid var(--gold-dim);border-radius:20px;
+    transition:background .2s,border-color .2s;}
+  .guide-link:active{background:rgba(212,160,23,.1);border-color:var(--gold);}
+
+  /* ---- naming overlay ---- */
+  .overlay{position:fixed;inset:0;z-index:40;display:none;
+    align-items:flex-end;justify-content:center;
+    background:rgba(5,4,2,.82);backdrop-filter:blur(4px);}
+  .overlay.show{display:flex;}
+  .sheet{width:100%;max-width:480px;background:var(--panel);
+    border:1px solid var(--border);border-bottom:none;
+    border-radius:20px 20px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));
+    box-shadow:0 -12px 40px rgba(0,0,0,.6);
+    animation:slideUp .32s cubic-bezier(.2,.8,.2,1);}
+  @keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+
+  .name-title{font-family:'Cinzel Decorative',serif;font-size:19px;color:var(--gold-lum);text-align:center;}
+  .name-sub{font-size:13px;color:var(--txt2);text-align:center;margin:8px 0 16px;}
+  .name-input{width:100%;background:var(--panel2);border:1px solid var(--gold-dim);
+    border-radius:12px;padding:14px;color:var(--txt);font-family:'Cinzel',serif;
+    font-size:17px;text-align:center;letter-spacing:.05em;}
+  .name-input:focus{outline:2px solid var(--gold);border-color:var(--gold);}
+
+  /* ---- question sheet ---- */
+  .q-tag{display:inline-flex;align-items:center;gap:6px;
+    font-family:'Cinzel',serif;font-size:10px;font-weight:600;letter-spacing:.12em;
+    text-transform:uppercase;padding:5px 11px;border-radius:20px;
+    border:1px solid currentColor;margin-bottom:14px;}
+  .q-text{font-size:16px;line-height:1.5;color:var(--txt);margin:0 0 16px;font-weight:500;}
+  .opts{display:flex;flex-direction:column;gap:9px;}
+  .opt{
+    text-align:left;width:100%;cursor:pointer;
+    background:var(--panel2);border:1.5px solid var(--border);border-radius:12px;
+    padding:13px 14px;color:var(--txt);font-family:'DM Sans';font-size:14.5px;line-height:1.4;
+    transition:border-color .15s,background .15s,transform .1s;display:flex;gap:10px;align-items:flex-start;
+  }
+  .opt .mark{font-family:'Cinzel',serif;font-weight:700;color:var(--gold);flex-shrink:0;width:16px;}
+  .opt:active{transform:scale(.99);}
+  .opt.sel{border-color:var(--gold);background:rgba(212,160,23,.08);}
+  .opt.correct{border-color:var(--acerto);background:rgba(46,204,113,.12);}
+  .opt.correct .mark{color:var(--acerto);}
+  .opt.wrong{border-color:var(--erro);background:rgba(192,57,43,.12);}
+  .opt.wrong .mark{color:var(--erro);}
+  .opt:disabled{cursor:default;}
+
+  .confirm-btn{margin-top:16px;width:100%;border:none;cursor:pointer;padding:15px;
+    border-radius:13px;font-family:'Cinzel',serif;font-weight:700;font-size:15px;letter-spacing:.05em;
+    color:#1a1208;background:linear-gradient(135deg,var(--gold-lum),var(--gold) 60%,#b8870f);
+    transition:opacity .2s,transform .1s;}
+  .confirm-btn:disabled{opacity:.35;cursor:default;}
+  .confirm-btn:not(:disabled):active{transform:translateY(2px);}
+
+  .feedback{margin-top:16px;padding:14px;border-radius:12px;
+    background:var(--panel2);border:1px solid var(--border);display:none;}
+  .feedback.show{display:block;animation:fadeIn .35s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+  .fb-who{font-family:'Cinzel',serif;font-weight:600;font-size:12px;letter-spacing:.04em;
+    margin-bottom:5px;display:flex;align-items:center;gap:7px;}
+  .fb-who .raven{font-size:15px;}
+  .fb-body{font-size:13.5px;color:var(--txt2);line-height:1.5;}
+  .fb-verdict{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.06em;}
+
+  .next-btns{display:flex;gap:9px;margin-top:14px;}
+  .next-btns button{flex:1;padding:13px;border-radius:12px;cursor:pointer;
+    font-family:'Cinzel',serif;font-weight:600;font-size:13.5px;letter-spacing:.04em;
+    transition:transform .1s,background .2s;}
+  .btn-again{background:linear-gradient(135deg,var(--gold-lum),var(--gold) 60%,#b8870f);border:none;color:#1a1208;}
+  .btn-done{background:var(--panel2);border:1px solid var(--gold-dim);color:var(--gold);}
+  .next-btns button:active{transform:translateY(2px);}
+
+  .closex{position:absolute;top:14px;right:16px;background:none;border:none;
+    color:var(--txt3);font-size:20px;cursor:pointer;line-height:1;padding:4px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important;}
+  }
+  :focus-visible{outline:2px solid var(--gold-lum);outline-offset:2px;border-radius:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">PPGA · MTPQI · Familiar de Estudo</div>
+  <h1>Coruja do Grimório</h1>
+  <div class="rule"></div>
+
+  <div class="hero">
+    <div class="owl-stage anim" id="owlStage"></div>
+    <div class="owl-name" id="owlName">—</div>
+    <div class="owl-meta" id="owlMeta"></div>
+  </div>
+
+  <div class="vita">
+    <div class="vita-top"><span>Vitalidade</span><b id="vitaPct">—</b></div>
+    <div class="vita-bar"><div class="vita-fill" id="vitaFill" style="width:0%"></div></div>
+  </div>
+
+  <button class="feed-btn" id="feedBtn">Alimentar a coruja</button>
+  <div class="feed-sub" id="feedSub">Responda uma questão dos Reinos para nutri-la.</div>
+
+  <div class="reinos-h">Plumas dos Reinos</div>
+  <div class="feather-grid" id="featherGrid"></div>
+
+  <div class="foot">
+    <a class="guide-link" href="./guia-coruja.html">📖 Como cuidar de sua coruja</a><br>
+    Prof. Dr. Leonardo Vils · PPGA · UNINOVE · MTPQI · 2026<br>
+    <button class="reset" id="resetBtn">forjar um novo ovo (reiniciar)</button>
+  </div>
+</div>
+
+<!-- install pill (aparece só quando instalável no Android/Chrome) -->
+<button class="install-pill" id="installPill">⬇ Instalar a coruja<span class="x" id="installX" aria-label="dispensar">✕</span></button>
+
+<!-- naming overlay -->
+<div class="overlay" id="nameOverlay">
+  <div class="sheet">
+    <div class="name-title">Um ovo rúnico chocou</div>
+    <div class="name-sub">Dê um nome à sua coruja. Ela crescerá conforme você a nutre com conhecimento dos Reinos.</div>
+    <input class="name-input" id="nameInput" maxlength="18" placeholder="ex.: Sóley, Vetr, Atena…" autocomplete="off">
+    <button class="confirm-btn" id="nameConfirm" style="margin-top:16px;opacity:1;">Despertar a coruja</button>
+  </div>
+</div>
+
+<!-- question overlay -->
+<div class="overlay" id="qOverlay">
+  <div class="sheet" id="qSheet">
+    <button class="closex" id="qClose" aria-label="Fechar">✕</button>
+    <div id="qBody"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* =========================================================================
+   CORUJA DO GRIMÓRIO — companheiro de estudo MTPQI
+   Motor: repetição espaçada (curva do esquecimento de Ebbinghaus).
+   Cada Reino tem uma "força de memória" que decai com o tempo e é
+   re-nutrida ao acertar questões daquele Reino. A coruja nunca morre:
+   desperta → sonolenta → hibernando (reversível). Pode regredir de estágio
+   se for negligenciada. Tudo persiste em localStorage (funciona no
+   GitHub Pages e no navegador; degrada para memória de sessão se bloqueado).
+   ========================================================================= */
+
+/* ---------- 1. BANCO DE REINOS E QUESTÕES (edite à vontade) ---------- */
+/* Para adicionar/trocar: mantenha o formato. `c` = índice da opção correta.
+   `who`: "huginn" (raciocínio/inferência) ou "muninn" (memória/regra). */
+const REINOS = [
+  {id:"rep", nome:"Reino da Replicação", glyph:"ᛟ", cor:"var(--r-rep)", corHex:"#b07cd6",
+   tema:"Crise da replicação · QRPs · ciência aberta · pré-registro",
+   q:[
+    {t:"O que melhor caracteriza p-hacking?",
+     o:["Coletar dados até o p-valor ficar abaixo de 0,05 e então parar","Pré-registrar as hipóteses antes de coletar","Reportar o tamanho de efeito com intervalo de confiança","Usar bootstrap para estimar o erro-padrão"],
+     c:0, who:"muninn",
+     e:"p-hacking é explorar os graus de liberdade do pesquisador (parar a coleta na hora certa, escolher covariáveis, transformar variáveis) até a significância aparecer. O pré-registro é justamente o antídoto."},
+    {t:"HARKing significa:",
+     o:["Formular a hipótese depois de ver os resultados e apresentá-la como se fosse a priori","Aumentar o poder estatístico do teste","Harmonizar escalas entre estudos diferentes","Aplicar a correção de Bonferroni"],
+     c:0, who:"muninn",
+     e:"Hypothesizing After the Results are Known. Transforma um achado exploratório em 'confirmatório' — uma narrativa fabricada que infla a taxa de falsos positivos."},
+    {t:"O pré-registro serve principalmente para:",
+     o:["Distinguir o que é análise confirmatória do que é exploratória","Garantir que o p fique abaixo de 0,05","Aumentar o tamanho da amostra automaticamente","Dispensar a revisão por pares"],
+     c:0, who:"huginn",
+     e:"Pré-registrar não impede exploração — ela é legítima e valiosa. O que ele faz é deixar honesto quando você está testando uma previsão versus garimpando padrões."},
+   ]},
+  {id:"hip", nome:"Reino das Hipóteses", glyph:"ᚺ", cor:"var(--r-hip)", corHex:"#6fa8dc",
+   tema:"Teste de hipóteses · p-valor · IC · effect size · poder · justificativa de N",
+   q:[
+    {t:"Um IC de 95% para a diferença de médias é [0,2; 4,8]. A melhor leitura é:",
+     o:["Os dados são compatíveis com efeitos de 0,2 a 4,8; o zero ficou fora, mas valores próximos de zero ainda são plausíveis","Há 95% de probabilidade de o efeito verdadeiro estar nesse intervalo","O efeito é grande e certamente importante na prática","Como não inclui o zero, está provado que H1 é verdadeira"],
+     c:0, who:"huginn",
+     e:"O IC é um intervalo de valores compatíveis com os dados. A interpretação probabilística do parâmetro é a falácia frequentista clássica — e 'fora do zero' não quer dizer 'importante': olhe a magnitude e a borda inferior."},
+    {t:"ThorMento decreta: 'p = 0,06, logo não há efeito nenhum.' O erro é:",
+     o:["Tratar ausência de significância como evidência de ausência de efeito","Ter usado α = 0,05","Reportar o p-valor exato em vez de 'n.s.'","Ter calculado o intervalo de confiança"],
+     c:0, who:"huginn",
+     e:"Ausência de evidência não é evidência de ausência. Com p = 0,06 o IC provavelmente cruza o zero por pouco — o resultado é inconclusivo, não 'nulo'. Odin Dinho pediria o tamanho de efeito e o IC antes de qualquer veredito."},
+    {t:"Justificar o N pela precisão significa:",
+     o:["Planejar a amostra para atingir uma largura de IC (margem de erro) desejada","Coletar o máximo que o orçamento permitir","Parar a coleta assim que der significativo","Usar N = 30 por convenção"],
+     c:0, who:"muninn",
+     e:"Lakens (2022): o N pode ser justificado por precisão (target MOE), por poder, por recursos ou pelo necessário para detectar o menor efeito de interesse. 'Amostra de conveniência sem reflexão' não é justificativa."},
+    {t:"Por que reportar o tamanho de efeito é obrigatório, e não opcional?",
+     o:["O p-valor depende do N e não informa a magnitude do efeito","O effect size substitui o intervalo de confiança","Ele garante a normalidade dos dados","Ele elimina a necessidade de teoria"],
+     c:0, who:"muninn",
+     e:"Com N grande o suficiente, quase qualquer diferença vira 'significativa'. O tamanho de efeito responde à pergunta que importa — quão grande? — que o p sozinho não responde."},
+   ]},
+  {id:"tt", nome:"Reino do Teste t", glyph:"ᛏ", cor:"var(--r-tt)", corHex:"#67c587",
+   tema:"Teste t · TOST/equivalência · bootstrap · d de Cohen",
+   q:[
+    {t:"O d de Cohen expressa:",
+     o:["A diferença entre médias em unidades de desvio-padrão","A probabilidade de cometer erro tipo I","O tamanho de amostra necessário para o estudo","A largura do intervalo de confiança"],
+     c:0, who:"muninn",
+     e:"d = (M1 − M2) / DP combinado. Por ser padronizado, permite comparar efeitos entre estudos e escalas diferentes."},
+    {t:"O teste de equivalência (TOST) responde a qual pergunta?",
+     o:["Se o efeito é pequeno o bastante para ser considerado praticamente nulo","Se o efeito é estatisticamente significativo","Se as variâncias dos dois grupos são iguais","Se a amostra segue distribuição normal"],
+     c:0, who:"huginn",
+     e:"TOST testa equivalência contra uma região definida pelo menor efeito de interesse (SESOI). O teste t comum jamais prova 'não há diferença' — não-significância não é equivalência. Lakens, Scheel & Isager (2018)."},
+    {t:"O bootstrap é especialmente útil quando:",
+     o:["Não se quer assumir normalidade da distribuição amostral","A amostra é enorme e claramente normal","Se deseja diminuir o p-valor","Não há computador disponível"],
+     c:0, who:"muninn",
+     e:"O bootstrap estima a distribuição amostral reamostrando os próprios dados, sem depender da suposição de normalidade — ótimo para amostras pequenas ou assimétricas."},
+   ]},
+  {id:"ano", nome:"Reino da ANOVA", glyph:"ᚨ", cor:"var(--r-ano)", corHex:"#e0a458",
+   tema:"ANOVA · post hoc · η²/η²p/ω² · poder a priori vs. observado",
+   q:[
+    {t:"O η²p (eta quadrado parcial) representa:",
+     o:["A proporção de variância atribuída ao fator, descontando os outros fatores","A probabilidade de erro tipo II","Sempre o mesmo valor que o η² simples","Um tipo de teste post hoc"],
+     c:0, who:"muninn",
+     e:"η²p isola a variância de um fator removendo a variância dos demais do denominador. Por isso costuma ser maior que o η² e os dois não devem ser confundidos no relato."},
+    {t:"Por que aplicar testes post hoc após uma ANOVA significativa?",
+     o:["A ANOVA acusa que há diferença, mas não diz entre quais grupos; o post hoc localiza controlando o erro família","Para aumentar o poder do teste","Para corrigir a falta de normalidade","Para calcular o d de Cohen automaticamente"],
+     c:0, who:"huginn",
+     e:"Um F significativo é um alarme geral: 'há ao menos uma diferença'. O post hoc (Tukey, Bonferroni…) diz onde, sem inflar a taxa de falsos positivos das comparações múltiplas."},
+    {t:"Calcular 'poder observado' a partir do p obtido é problemático porque:",
+     o:["É uma função direta do p-valor e não acrescenta informação nova","É a melhor forma de planejar a amostra","Sempre resulta em exatamente 0,80","Substitui o tamanho de efeito"],
+     c:0, who:"huginn",
+     e:"Odin Dinho avisa: poder se planeja ANTES (a priori). O poder observado é matematicamente redundante com o p — ThorMento adora citá-lo para 'salvar' um resultado, mas ele não informa nada além do que o p já disse."},
+   ]},
+  {id:"np", nome:"Reino Não-Paramétrico", glyph:"ᚾ", cor:"var(--r-np)", corHex:"#5cc4b8",
+   tema:"Mann-Whitney · Wilcoxon · Kruskal-Wallis · Friedman · robustez vs. poder",
+   q:[
+    {t:"O teste de Mann-Whitney é a alternativa não-paramétrica a qual teste?",
+     o:["Teste t para amostras independentes","ANOVA de medidas repetidas","Correlação de Pearson","Regressão logística"],
+     c:0, who:"muninn",
+     e:"Mann-Whitney (U) compara dois grupos independentes usando postos, sem exigir normalidade. O par pareado correspondente é o Wilcoxon."},
+    {t:"Recorrer ao não-paramétrico 'por segurança', mesmo com os pressupostos atendidos, tende a:",
+     o:["Reduzir o poder do teste sem necessidade","Sempre aumentar o poder","Eliminar o erro tipo I","Garantir a normalidade dos dados"],
+     c:0, who:"huginn",
+     e:"Quando os pressupostos do teste paramétrico valem, ele costuma ser mais poderoso. Trocar 'por via das dúvidas' pode custar sensibilidade para detectar efeitos reais — é um trade-off, não um almoço grátis."},
+    {t:"Kruskal-Wallis está para a ANOVA assim como Mann-Whitney está para:",
+     o:["O teste t para amostras independentes","O teste t pareado","O qui-quadrado","A regressão linear"],
+     c:0, who:"muninn",
+     e:"Kruskal-Wallis generaliza o Mann-Whitney para três ou mais grupos independentes, do mesmo modo que a ANOVA generaliza o teste t independente."},
+   ]},
+  {id:"reg", nome:"Reino da Regressão", glyph:"ᚱ", cor:"var(--r-reg)", corHex:"#d98ab0",
+   tema:"Correlação · regressão linear/múltipla · diagnóstico de resíduos · logística · bayesiana",
+   q:[
+    {t:"Um r de Pearson alto, mas com nuvem de pontos claramente curva no gráfico, indica que:",
+     o:["Pearson capta apenas a associação linear; é indispensável inspecionar o gráfico","A correlação foi calculada errada","A relação entre as variáveis é perfeita","Não existe associação alguma"],
+     c:0, who:"huginn",
+     e:"O quarteto de Anscombe existe para lembrar disto: estatísticas idênticas podem esconder relações muito diferentes. Sempre olhe o gráfico de dispersão antes de confiar no r."},
+    {t:"Diagnosticar os resíduos de uma regressão serve para:",
+     o:["Verificar pressupostos como linearidade, homocedasticidade e normalidade dos resíduos","Aumentar o R² do modelo","Calcular o p-valor dos coeficientes","Definir o tamanho da amostra"],
+     c:0, who:"muninn",
+     e:"Barker & Shaw (2015): os resíduos são onde os pressupostos da regressão se revelam. Resíduos em funil, padrões ou caudas pesadas avisam que o modelo precisa de ajustes."},
+    {t:"A regressão logística é indicada quando a variável-desfecho é:",
+     o:["Categórica / binária","Contínua e normalmente distribuída","Sempre contínua","Uma contagem de eventos raros"],
+     c:0, who:"muninn",
+     e:"A logística modela a probabilidade de um desfecho categórico (sim/não, sucesso/fracasso) via função logit — não a média de um desfecho contínuo, que é o caso da regressão linear."},
+    {t:"Por que correlação não implica causação?",
+     o:["Pode haver variável confundidora ou causalidade reversa por trás da associação","Porque o r nunca é confiável","Porque só vale para amostras grandes","Porque Pearson é um teste não-paramétrico"],
+     c:0, who:"huginn",
+     e:"Associação é simétrica e cega a mecanismos. Sem desenho adequado (experimento, controle de confundidores, lógica temporal), o r não distingue X→Y de Y→X nem de um Z que cause os dois."},
+   ]},
+];
+
+/* ---------- 2. PARÂMETROS DO MOTOR (ajuste o "ritmo" aqui) ---------- */
+const CFG = {
+  S0: 0.7,          // estabilidade inicial de um Reino recém-tocado (dias)
+  growth: 1.85,     // multiplicador de estabilidade a cada acerto (consolidação)
+  Smax: 60,         // teto de estabilidade (dias)
+  penalty: 0.55,    // fração da estabilidade retida ao errar
+  Smin: 0.4,        // piso de estabilidade
+  K: 9,             // escala que converte estabilidade em "profundidade" do estágio
+  diasSonolenta: 3, // dias sem alimentar antes de cochilar (modo gentil)
+  diasHibernar: 10, // dias sem alimentar antes de hibernar (nunca morre)
+  vitSonolenta: 45, // abaixo desta vitalidade, fica sonolenta
+  vitFraca: 28,     // abaixo desta, claramente debilitada
+};
+
+/* ---------- 3. ESTADO + PERSISTÊNCIA ---------- */
+const KEY = "coruja-grimorio-v1";
+let MEM_OK = true;
+function load(){
+  try{ const raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : null; }
+  catch(e){ MEM_OK = false; return window.__coruja || null; }
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch(e){ MEM_OK = false; window.__coruja = JSON.parse(JSON.stringify(state)); }
+}
+function freshState(name){
+  const reinos = {};
+  REINOS.forEach(r => reinos[r.id] = {S:0, last:0, seen:false, qIdx:0, acertos:0, tentativas:0});
+  return {nome:name, criada:Date.now(), ultimaInter:Date.now(), totalAcertos:0, reinos};
+}
+let state = load();
+
+/* ---------- 4. MOTOR: retrievability, estágio, estado ---------- */
+const now = () => Date.now();
+const DAY = 86400000;
+
+function R(reino){ // retrievability atual 0..1 (curva do esquecimento)
+  if(!reino.seen || reino.S<=0) return 0;
+  const dt = (now() - reino.last) / DAY;
+  return Math.exp(-dt / reino.S);
+}
+function vitalidade(){ // média de R sobre Reinos já tocados
+  const vistos = Object.values(state.reinos).filter(r=>r.seen);
+  if(!vistos.length) return 0;
+  return vistos.reduce((s,r)=>s+R(r),0)/vistos.length;
+}
+function maturidade(){ // 0..100 — mistura amplitude (Reinos) e profundidade (estabilidade × R atual)
+  const ids = Object.keys(state.reinos);
+  const vistos = ids.map(i=>state.reinos[i]).filter(r=>r.seen);
+  if(!vistos.length) return 0;
+  const amplitude = vistos.length / ids.length;             // 0..1
+  const prof = vistos.reduce((s,r)=>{
+    const depth = 1 - Math.exp(-r.S/CFG.K);                  // estabilidade -> 0..1
+    return s + depth * R(r);                                 // ponderada por memória atual -> permite regressão
+  },0) / ids.length;                                         // dividido pelo total (premia amplitude também)
+  return Math.round((0.45*amplitude + 0.55*prof) * 100);
+}
+function estagio(){
+  const vistos = Object.values(state.reinos).filter(r=>r.seen).length;
+  if(vistos===0) return {key:"ovo", nome:"Ovo Rúnico"};
+  const m = maturidade();
+  if(m < 16) return {key:"filhote", nome:"Filhote"};
+  if(m < 40) return {key:"jovem",   nome:"Coruja Jovem"};
+  if(m < 70) return {key:"adulta",  nome:"Coruja Adulta"};
+  return {key:"ancia", nome:"Coruja Anciã"};
+}
+function estado(){ // nunca "morta"
+  const vistos = Object.values(state.reinos).filter(r=>r.seen).length;
+  if(vistos===0) return {key:"ovo", label:"Aguardando o primeiro alimento", cor:"var(--gold-dim)"};
+  const diasOcio = (now() - state.ultimaInter)/DAY;
+  const v = vitalidade()*100;
+  if(diasOcio >= CFG.diasHibernar) return {key:"hiberna", label:"Hibernando", cor:"#5b6472"};
+  if(diasOcio >= CFG.diasSonolenta || v < CFG.vitSonolenta) return {key:"sono", label:"Sonolenta", cor:"var(--aten)"};
+  return {key:"desperta", label:"Desperta", cor:"var(--acerto)"};
+}
+
+/* ---------- 5. SELEÇÃO DE QUESTÃO (mais "devida" primeiro) ---------- */
+function escolherReino(){
+  const ids = Object.keys(state.reinos);
+  const naoVistos = ids.filter(i=>!state.reinos[i].seen);
+  // amplia o repertório: introduz um Reino novo às vezes (e sempre se tudo está forte)
+  const vistos = ids.filter(i=>state.reinos[i].seen);
+  if(naoVistos.length && (vistos.length<2 || Math.random()<0.45)){
+    return naoVistos[Math.floor(Math.random()*naoVistos.length)];
+  }
+  // entre os vistos, o de menor retrievability (mais esquecido) tem prioridade
+  let melhor=null, menorR=2;
+  vistos.forEach(i=>{ const r=R(state.reinos[i]); if(r<menorR){menorR=r;melhor=i;} });
+  return melhor || ids[0];
+}
+
+/* ---------- 6. APLICAR RESPOSTA ---------- */
+let lastFeatherFlare = null;
+function responder(reinoId, acertou){
+  const r = state.reinos[reinoId];
+  if(!r.seen){ r.seen=true; r.S=CFG.S0; }
+  if(acertou){
+    r.S = Math.min(CFG.Smax, Math.max(r.S,CFG.S0) * CFG.growth);
+    r.acertos++; state.totalAcertos++;
+  }else{
+    r.S = Math.max(CFG.Smin, r.S * CFG.penalty);
+  }
+  r.last = now();
+  r.tentativas++;
+  r.qIdx = (r.qIdx+1); // rotaciona questões
+  state.ultimaInter = now();
+  lastFeatherFlare = acertou ? reinoId : null;
+  save();
+}
+
+/* ---------- 7. RENDER DA CORUJA (SVG paramétrico) ---------- */
+function owlSVG(){
+  const st = estagio(), es = estado();
+  // escala por estágio
+  const scale = {ovo:1, filhote:.78, jovem:.9, adulta:1, ancia:1.04}[st.key];
+  // olhos por estado
+  const sleepy = es.key==="sono";
+  const hiber = es.key==="hiberna";
+  const eyeOpen = !sleepy && !hiber;
+
+  // anel de plumas
+  let feathers="";
+  REINOS.forEach((R0,i)=>{
+    const r = state.reinos[R0.id];
+    const ang = (-90 + i*(360/REINOS.length)) * Math.PI/180;
+    const rad = 96;
+    const cx = 115 + Math.cos(ang)*rad;
+    const cy = 115 + Math.sin(ang)*rad;
+    const strength = r.seen ? Math.max(0.12, retr(R0.id)) : 0;
+    const op = r.seen ? (0.18 + 0.82*strength) : 0.12;
+    const due = r.seen && retr(R0.id) < 0.45;
+    const flare = lastFeatherFlare===R0.id;
+    const cls = "feather" + (due?" due":"") + (flare?" flare":"");
+    const rot = (ang*180/Math.PI)+90;
+    feathers += `<g class="${cls}" transform="translate(${cx},${cy}) rotate(${rot})" style="transform-box:fill-box;transform-origin:center;">
+      <path d="M0,-15 C7,-9 7,6 0,15 C-7,6 -7,-9 0,-15 Z" fill="${R0.corHex}" opacity="${op.toFixed(2)}"/>
+      <circle cx="0" cy="0" r="2.1" fill="${R0.corHex}" opacity="${Math.min(1,op+0.2).toFixed(2)}"/>
+    </g>`;
+  });
+
+  if(st.key==="ovo"){
+    return `<svg viewBox="0 0 230 230" aria-label="Ovo rúnico">
+      <defs><radialGradient id="eggG" cx="50%" cy="40%"><stop offset="0%" stop-color="#3a3120"/><stop offset="100%" stop-color="#211a10"/></radialGradient></defs>
+      ${feathers}
+      <g class="owl-core">
+        <ellipse cx="115" cy="120" rx="52" ry="64" fill="url(#eggG)" stroke="${'#d4a017'}" stroke-width="1.5" opacity=".95"/>
+        <path d="M95 95 L108 108 L100 118 L116 130 L108 142" fill="none" stroke="#d4a017" stroke-width="1.6" opacity=".75"/>
+        <text x="115" y="126" text-anchor="middle" font-family="Cinzel" font-size="26" fill="#d4a017" opacity=".5">ᛟ</text>
+      </g>
+    </svg>`;
+  }
+
+  // corpo da coruja
+  const lidY = sleepy ? 0 : 0;
+  const pupil = hiber ? "" :
+    `<circle cx="-15" cy="0" r="${eyeOpen?4.5:0}" fill="#0d1117"/><circle cx="15" cy="0" r="${eyeOpen?4.5:0}" fill="#0d1117"/>
+     <circle cx="-13.5" cy="-1.5" r="1.4" fill="#fff" opacity=".9"/><circle cx="16.5" cy="-1.5" r="1.4" fill="#fff" opacity=".9"/>`;
+  const eyes = hiber
+    ? `<path d="M-24,0 Q-15,5 -6,0" stroke="#1a1410" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+       <path d="M6,0 Q15,5 24,0" stroke="#1a1410" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+    : sleepy
+    ? `<g><circle cx="-15" cy="0" r="13" fill="#f4e4b8"/><circle cx="15" cy="0" r="13" fill="#f4e4b8"/>
+       <path d="M-28,1 Q-15,9 -2,1" stroke="#1a1410" stroke-width="2.6" fill="#f4e4b8"/>
+       <path d="M2,1 Q15,9 28,1" stroke="#1a1410" stroke-width="2.6" fill="#f4e4b8"/>${pupil}</g>`
+    : `<g class="eye-lid"><circle cx="-15" cy="0" r="13.5" fill="#f7eccb"/><circle cx="15" cy="0" r="13.5" fill="#f7eccb"/>
+       <circle cx="-15" cy="0" r="13.5" fill="none" stroke="#d4a017" stroke-width="1.6"/>
+       <circle cx="15" cy="0" r="13.5" fill="none" stroke="#d4a017" stroke-width="1.6"/>${pupil}</g>`;
+
+  // adornos por estágio
+  const crown = st.key==="ancia"
+    ? `<g opacity=".9"><path d="M95,52 l8,-16 l12,12 l12,-12 l8,16 Z" fill="none" stroke="#ffd700" stroke-width="2"/>
+       <circle cx="115" cy="40" r="2.4" fill="#ffd700"/></g>` : "";
+  const tufts = (st.key==="adulta"||st.key==="ancia")
+    ? `<path d="M88,66 L80,46 L98,62 Z" fill="#5a4a2e"/><path d="M142,66 L150,46 L132,62 Z" fill="#5a4a2e"/>` : "";
+
+  return `<svg viewBox="0 0 230 230" aria-label="${st.nome}, ${es.label}">
+    <defs>
+      <radialGradient id="body" cx="50%" cy="35%"><stop offset="0%" stop-color="#6b5736"/><stop offset="100%" stop-color="#3e3220"/></radialGradient>
+      <radialGradient id="belly" cx="50%" cy="40%"><stop offset="0%" stop-color="#cbb583"/><stop offset="100%" stop-color="#9c8a5e"/></radialGradient>
+      <radialGradient id="aura"><stop offset="0%" stop-color="rgba(212,160,23,${eyeOpen?0.18:0.05})"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+    </defs>
+    <circle cx="115" cy="120" r="92" fill="url(#aura)"/>
+    ${feathers}
+    <g class="owl-core" transform="translate(115,120) scale(${scale}) translate(-115,-120)">
+      ${crown}${tufts}
+      <ellipse cx="115" cy="124" rx="50" ry="56" fill="url(#body)" stroke="#2a2114" stroke-width="1.5"/>
+      <ellipse cx="115" cy="134" rx="30" ry="40" fill="url(#belly)" opacity=".92"/>
+      <path d="M70,108 Q60,150 80,176" fill="none" stroke="#2a2114" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+      <path d="M160,108 Q170,150 150,176" fill="none" stroke="#2a2114" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+      <g transform="translate(115,108)">${eyes}
+        <path d="M-6,14 L0,24 L6,14 Z" fill="#d4a017"/>
+      </g>
+      <path d="M100,178 l5,8 l5,-6 l5,6 l5,-8" fill="none" stroke="#caa24a" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </svg>`;
+}
+// alias usado no anel de plumas
+function retr(id){ return R(state.reinos[id]); }
+
+/* ---------- 8. RENDER GERAL ---------- */
+const $ = s => document.querySelector(s);
+function render(){
+  const st = estagio(), es = estado();
+  $("#owlStage").innerHTML = owlSVG();
+  $("#owlStage").classList.toggle("anim", es.key!=="hiberna");
+  $("#owlName").textContent = state.nome;
+  $("#owlMeta").innerHTML =
+    `<b>${st.nome}</b> · <span class="state-dot" style="background:${es.cor}"></span>${es.label}`;
+
+  const v = Math.round(vitalidade()*100);
+  $("#vitaPct").textContent = (Object.values(state.reinos).some(r=>r.seen)) ? v+"%" : "—";
+  $("#vitaFill").style.width = v+"%";
+
+  // sublinha de incentivo segundo o estado (nunca punitiva)
+  let sub = "Responda uma questão dos Reinos para nutri-la.";
+  if(es.key==="hiberna") sub = "Ela hibernou, mas não se perdeu. Um acerto a desperta inteira.";
+  else if(es.key==="sono") sub = "Está sonolenta — uma boa resposta reacende suas plumas.";
+  else if(es.key==="ancia") sub = "Anciã e radiante. Mantê-la assim exige prática constante.";
+  $("#feedSub").textContent = sub;
+
+  // grade de plumas
+  const grid = $("#featherGrid"); grid.innerHTML="";
+  REINOS.forEach(R0=>{
+    const r = state.reinos[R0.id];
+    const pct = r.seen ? Math.round(retr(R0.id)*100) : 0;
+    const div = document.createElement("div");
+    div.className = "fchip" + (r.seen?"":" locked");
+    div.innerHTML =
+      `<span class="glyph" style="color:${R0.corHex}">${R0.glyph}</span>
+       <div class="fname">${R0.nome.replace("Reino ","").replace("d","D")}</div>
+       <div class="fbar"><div class="ffill" style="width:${pct}%;background:${R0.corHex};box-shadow:0 0 8px ${R0.corHex}"></div></div>`;
+    grid.appendChild(div);
+  });
+  lastFeatherFlare = null; // a flama é momentânea
+}
+
+/* ---------- 9. FLUXO DE QUESTÃO ---------- */
+let cur = null; // {reinoId, q, sel, answered}
+function abrirQuestao(){
+  const reinoId = escolherReino();
+  const reino = REINOS.find(x=>x.id===reinoId);
+  const r = state.reinos[reinoId];
+  const q = reino.q[ r.qIdx % reino.q.length ];
+  cur = {reinoId, reino, q, sel:null, answered:false};
+  pintarQuestao();
+  $("#qOverlay").classList.add("show");
+}
+function pintarQuestao(){
+  const {reino,q,sel,answered} = cur;
+  const letras = ["A","B","C","D","E"];
+  let opts = q.o.map((txt,i)=>{
+    let cls="opt";
+    if(answered){
+      if(i===q.c) cls+=" correct";
+      else if(i===sel) cls+=" wrong";
+    } else if(i===sel) cls+=" sel";
+    return `<button class="${cls}" data-i="${i}" ${answered?'disabled':''}>
+      <span class="mark">${letras[i]}</span><span>${txt}</span></button>`;
+  }).join("");
+
+  let fb="";
+  if(answered){
+    const acertou = sel===q.c;
+    const raven = q.who==="huginn" ? "🜂" : "🜄";
+    const quem = q.who==="huginn" ? "Huginn observa" : "Muninn lembra";
+    fb = `<div class="feedback show">
+      <div class="fb-who"><span class="raven">${q.who==='huginn'?'🦅':'🐦‍⬛'}</span>
+        <span class="fb-verdict" style="color:${acertou?'var(--acerto)':'var(--erro)'}">
+        ${acertou?'Acerto.':'Quase.'}</span>&nbsp;<span style="color:var(--txt2);font-weight:400">${quem}</span></div>
+      <div class="fb-body">${q.e}</div>
+    </div>
+    <div class="next-btns">
+      <button class="btn-done" id="qDone">Guardar e voltar</button>
+      <button class="btn-again" id="qAgain">Alimentar de novo</button>
+    </div>`;
+  }
+
+  $("#qBody").innerHTML =
+    `<div class="q-tag" style="color:${reino.corHex}">${reino.glyph}&nbsp;${reino.nome}</div>
+     <p class="q-text">${q.t}</p>
+     <div class="opts">${opts}</div>
+     ${!answered ? `<button class="confirm-btn" id="qConfirm" ${sel===null?'disabled':''}>Confirmar resposta</button>` : ''}
+     ${fb}`;
+
+  if(!answered){
+    $("#qBody").querySelectorAll(".opt").forEach(b=>{
+      b.onclick=()=>{ cur.sel=+b.dataset.i; pintarQuestao(); };
+    });
+    const cf=$("#qConfirm"); if(cf) cf.onclick=confirmar;
+  }else{
+    $("#qDone").onclick=fecharQuestao;
+    $("#qAgain").onclick=()=>{ fecharQuestao(true); abrirQuestao(); };
+  }
+}
+function confirmar(){
+  if(cur.sel===null) return;
+  const acertou = cur.sel===cur.q.c;
+  responder(cur.reinoId, acertou);
+  cur.answered=true;
+  pintarQuestao();
+  render(); // a coruja reage atrás
+}
+function fecharQuestao(silent){
+  $("#qOverlay").classList.remove("show");
+  cur=null;
+  if(!silent) render();
+}
+
+/* ---------- 10. NOMEAÇÃO / RESET / BOOT ---------- */
+function pedirNome(){
+  $("#nameOverlay").classList.add("show");
+  setTimeout(()=>$("#nameInput").focus(),350);
+}
+function nomear(){
+  const v = $("#nameInput").value.trim() || "Sóley";
+  state = freshState(v); save();
+  $("#nameOverlay").classList.remove("show");
+  render();
+}
+function boot(){
+  if(!state || !state.nome){ pedirNome(); }
+  else render();
+  if(!MEM_OK){
+    $("#feedSub").textContent = "⚠︎ Memória do navegador indisponível aqui — a coruja vive só nesta sessão. No GitHub Pages ela persiste.";
+  }
+}
+
+$("#feedBtn").onclick=()=>{ if(!state||!state.nome){pedirNome();return;} abrirQuestao(); };
+$("#qClose").onclick=()=>fecharQuestao();
+$("#qOverlay").onclick=(e)=>{ if(e.target.id==="qOverlay") fecharQuestao(); };
+$("#nameConfirm").onclick=nomear;
+$("#nameInput").addEventListener("keydown",e=>{ if(e.key==="Enter") nomear(); });
+$("#resetBtn").onclick=()=>{
+  if(confirm("Forjar um novo ovo? A coruja atual e todo o progresso serão perdidos.")){
+    try{localStorage.removeItem(KEY);}catch(e){} window.__coruja=null; state=null; pedirNome();
+  }
+};
+
+boot();
+
+/* ---------- 11. PWA: service worker + instalação ---------- */
+if("serviceWorker" in navigator){
+  window.addEventListener("load", ()=>{
+    navigator.serviceWorker.register("./sw.js").catch(()=>{ /* offline-only é opcional */ });
+  });
+}
+let deferredPrompt = null;
+const pill = document.getElementById("installPill");
+window.addEventListener("beforeinstallprompt", (e)=>{
+  e.preventDefault(); deferredPrompt = e; pill.classList.add("show");
+});
+pill.addEventListener("click", async (e)=>{
+  if(e.target.id==="installX"){ pill.classList.remove("show"); return; }
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null; pill.classList.remove("show");
+});
+window.addEventListener("appinstalled", ()=> pill.classList.remove("show"));
+
+</script>
+</body>
+</html>
