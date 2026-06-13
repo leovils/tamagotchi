@@ -4,7 +4,7 @@
      e re-sobe no GitHub, a versão nova aparece online; offline cai no cache.
    - Ativos estáticos (ícones, manifesto): cache-first.
    Troque o número da versão ao publicar mudanças para limpar o cache antigo. */
-const VERSION = "coruja-v2";
+const VERSION = "coruja-v3";
 const CORE = [
   "./",
   "./index.html",

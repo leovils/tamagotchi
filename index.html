@@ -293,110 +293,1506 @@
 /* Para adicionar/trocar: mantenha o formato. `c` = índice da opção correta.
    `who`: "huginn" (raciocínio/inferência) ou "muninn" (memória/regra). */
 const REINOS = [
-  {id:"rep", nome:"Reino da Replicação", glyph:"ᛟ", cor:"var(--r-rep)", corHex:"#b07cd6",
-   tema:"Crise da replicação · QRPs · ciência aberta · pré-registro",
-   q:[
-    {t:"O que melhor caracteriza p-hacking?",
-     o:["Coletar dados até o p-valor ficar abaixo de 0,05 e então parar","Pré-registrar as hipóteses antes de coletar","Reportar o tamanho de efeito com intervalo de confiança","Usar bootstrap para estimar o erro-padrão"],
-     c:0, who:"muninn",
-     e:"p-hacking é explorar os graus de liberdade do pesquisador (parar a coleta na hora certa, escolher covariáveis, transformar variáveis) até a significância aparecer. O pré-registro é justamente o antídoto."},
-    {t:"HARKing significa:",
-     o:["Formular a hipótese depois de ver os resultados e apresentá-la como se fosse a priori","Aumentar o poder estatístico do teste","Harmonizar escalas entre estudos diferentes","Aplicar a correção de Bonferroni"],
-     c:0, who:"muninn",
-     e:"Hypothesizing After the Results are Known. Transforma um achado exploratório em 'confirmatório' — uma narrativa fabricada que infla a taxa de falsos positivos."},
-    {t:"O pré-registro serve principalmente para:",
-     o:["Distinguir o que é análise confirmatória do que é exploratória","Garantir que o p fique abaixo de 0,05","Aumentar o tamanho da amostra automaticamente","Dispensar a revisão por pares"],
-     c:0, who:"huginn",
-     e:"Pré-registrar não impede exploração — ela é legítima e valiosa. O que ele faz é deixar honesto quando você está testando uma previsão versus garimpando padrões."},
-   ]},
-  {id:"hip", nome:"Reino das Hipóteses", glyph:"ᚺ", cor:"var(--r-hip)", corHex:"#6fa8dc",
-   tema:"Teste de hipóteses · p-valor · IC · effect size · poder · justificativa de N",
-   q:[
-    {t:"Um IC de 95% para a diferença de médias é [0,2; 4,8]. A melhor leitura é:",
-     o:["Os dados são compatíveis com efeitos de 0,2 a 4,8; o zero ficou fora, mas valores próximos de zero ainda são plausíveis","Há 95% de probabilidade de o efeito verdadeiro estar nesse intervalo","O efeito é grande e certamente importante na prática","Como não inclui o zero, está provado que H1 é verdadeira"],
-     c:0, who:"huginn",
-     e:"O IC é um intervalo de valores compatíveis com os dados. A interpretação probabilística do parâmetro é a falácia frequentista clássica — e 'fora do zero' não quer dizer 'importante': olhe a magnitude e a borda inferior."},
-    {t:"ThorMento decreta: 'p = 0,06, logo não há efeito nenhum.' O erro é:",
-     o:["Tratar ausência de significância como evidência de ausência de efeito","Ter usado α = 0,05","Reportar o p-valor exato em vez de 'n.s.'","Ter calculado o intervalo de confiança"],
-     c:0, who:"huginn",
-     e:"Ausência de evidência não é evidência de ausência. Com p = 0,06 o IC provavelmente cruza o zero por pouco — o resultado é inconclusivo, não 'nulo'. Odin Dinho pediria o tamanho de efeito e o IC antes de qualquer veredito."},
-    {t:"Justificar o N pela precisão significa:",
-     o:["Planejar a amostra para atingir uma largura de IC (margem de erro) desejada","Coletar o máximo que o orçamento permitir","Parar a coleta assim que der significativo","Usar N = 30 por convenção"],
-     c:0, who:"muninn",
-     e:"Lakens (2022): o N pode ser justificado por precisão (target MOE), por poder, por recursos ou pelo necessário para detectar o menor efeito de interesse. 'Amostra de conveniência sem reflexão' não é justificativa."},
-    {t:"Por que reportar o tamanho de efeito é obrigatório, e não opcional?",
-     o:["O p-valor depende do N e não informa a magnitude do efeito","O effect size substitui o intervalo de confiança","Ele garante a normalidade dos dados","Ele elimina a necessidade de teoria"],
-     c:0, who:"muninn",
-     e:"Com N grande o suficiente, quase qualquer diferença vira 'significativa'. O tamanho de efeito responde à pergunta que importa — quão grande? — que o p sozinho não responde."},
-   ]},
-  {id:"tt", nome:"Reino do Teste t", glyph:"ᛏ", cor:"var(--r-tt)", corHex:"#67c587",
-   tema:"Teste t · TOST/equivalência · bootstrap · d de Cohen",
-   q:[
-    {t:"O d de Cohen expressa:",
-     o:["A diferença entre médias em unidades de desvio-padrão","A probabilidade de cometer erro tipo I","O tamanho de amostra necessário para o estudo","A largura do intervalo de confiança"],
-     c:0, who:"muninn",
-     e:"d = (M1 − M2) / DP combinado. Por ser padronizado, permite comparar efeitos entre estudos e escalas diferentes."},
-    {t:"O teste de equivalência (TOST) responde a qual pergunta?",
-     o:["Se o efeito é pequeno o bastante para ser considerado praticamente nulo","Se o efeito é estatisticamente significativo","Se as variâncias dos dois grupos são iguais","Se a amostra segue distribuição normal"],
-     c:0, who:"huginn",
-     e:"TOST testa equivalência contra uma região definida pelo menor efeito de interesse (SESOI). O teste t comum jamais prova 'não há diferença' — não-significância não é equivalência. Lakens, Scheel & Isager (2018)."},
-    {t:"O bootstrap é especialmente útil quando:",
-     o:["Não se quer assumir normalidade da distribuição amostral","A amostra é enorme e claramente normal","Se deseja diminuir o p-valor","Não há computador disponível"],
-     c:0, who:"muninn",
-     e:"O bootstrap estima a distribuição amostral reamostrando os próprios dados, sem depender da suposição de normalidade — ótimo para amostras pequenas ou assimétricas."},
-   ]},
-  {id:"ano", nome:"Reino da ANOVA", glyph:"ᚨ", cor:"var(--r-ano)", corHex:"#e0a458",
-   tema:"ANOVA · post hoc · η²/η²p/ω² · poder a priori vs. observado",
-   q:[
-    {t:"O η²p (eta quadrado parcial) representa:",
-     o:["A proporção de variância atribuída ao fator, descontando os outros fatores","A probabilidade de erro tipo II","Sempre o mesmo valor que o η² simples","Um tipo de teste post hoc"],
-     c:0, who:"muninn",
-     e:"η²p isola a variância de um fator removendo a variância dos demais do denominador. Por isso costuma ser maior que o η² e os dois não devem ser confundidos no relato."},
-    {t:"Por que aplicar testes post hoc após uma ANOVA significativa?",
-     o:["A ANOVA acusa que há diferença, mas não diz entre quais grupos; o post hoc localiza controlando o erro família","Para aumentar o poder do teste","Para corrigir a falta de normalidade","Para calcular o d de Cohen automaticamente"],
-     c:0, who:"huginn",
-     e:"Um F significativo é um alarme geral: 'há ao menos uma diferença'. O post hoc (Tukey, Bonferroni…) diz onde, sem inflar a taxa de falsos positivos das comparações múltiplas."},
-    {t:"Calcular 'poder observado' a partir do p obtido é problemático porque:",
-     o:["É uma função direta do p-valor e não acrescenta informação nova","É a melhor forma de planejar a amostra","Sempre resulta em exatamente 0,80","Substitui o tamanho de efeito"],
-     c:0, who:"huginn",
-     e:"Odin Dinho avisa: poder se planeja ANTES (a priori). O poder observado é matematicamente redundante com o p — ThorMento adora citá-lo para 'salvar' um resultado, mas ele não informa nada além do que o p já disse."},
-   ]},
-  {id:"np", nome:"Reino Não-Paramétrico", glyph:"ᚾ", cor:"var(--r-np)", corHex:"#5cc4b8",
-   tema:"Mann-Whitney · Wilcoxon · Kruskal-Wallis · Friedman · robustez vs. poder",
-   q:[
-    {t:"O teste de Mann-Whitney é a alternativa não-paramétrica a qual teste?",
-     o:["Teste t para amostras independentes","ANOVA de medidas repetidas","Correlação de Pearson","Regressão logística"],
-     c:0, who:"muninn",
-     e:"Mann-Whitney (U) compara dois grupos independentes usando postos, sem exigir normalidade. O par pareado correspondente é o Wilcoxon."},
-    {t:"Recorrer ao não-paramétrico 'por segurança', mesmo com os pressupostos atendidos, tende a:",
-     o:["Reduzir o poder do teste sem necessidade","Sempre aumentar o poder","Eliminar o erro tipo I","Garantir a normalidade dos dados"],
-     c:0, who:"huginn",
-     e:"Quando os pressupostos do teste paramétrico valem, ele costuma ser mais poderoso. Trocar 'por via das dúvidas' pode custar sensibilidade para detectar efeitos reais — é um trade-off, não um almoço grátis."},
-    {t:"Kruskal-Wallis está para a ANOVA assim como Mann-Whitney está para:",
-     o:["O teste t para amostras independentes","O teste t pareado","O qui-quadrado","A regressão linear"],
-     c:0, who:"muninn",
-     e:"Kruskal-Wallis generaliza o Mann-Whitney para três ou mais grupos independentes, do mesmo modo que a ANOVA generaliza o teste t independente."},
-   ]},
-  {id:"reg", nome:"Reino da Regressão", glyph:"ᚱ", cor:"var(--r-reg)", corHex:"#d98ab0",
-   tema:"Correlação · regressão linear/múltipla · diagnóstico de resíduos · logística · bayesiana",
-   q:[
-    {t:"Um r de Pearson alto, mas com nuvem de pontos claramente curva no gráfico, indica que:",
-     o:["Pearson capta apenas a associação linear; é indispensável inspecionar o gráfico","A correlação foi calculada errada","A relação entre as variáveis é perfeita","Não existe associação alguma"],
-     c:0, who:"huginn",
-     e:"O quarteto de Anscombe existe para lembrar disto: estatísticas idênticas podem esconder relações muito diferentes. Sempre olhe o gráfico de dispersão antes de confiar no r."},
-    {t:"Diagnosticar os resíduos de uma regressão serve para:",
-     o:["Verificar pressupostos como linearidade, homocedasticidade e normalidade dos resíduos","Aumentar o R² do modelo","Calcular o p-valor dos coeficientes","Definir o tamanho da amostra"],
-     c:0, who:"muninn",
-     e:"Barker & Shaw (2015): os resíduos são onde os pressupostos da regressão se revelam. Resíduos em funil, padrões ou caudas pesadas avisam que o modelo precisa de ajustes."},
-    {t:"A regressão logística é indicada quando a variável-desfecho é:",
-     o:["Categórica / binária","Contínua e normalmente distribuída","Sempre contínua","Uma contagem de eventos raros"],
-     c:0, who:"muninn",
-     e:"A logística modela a probabilidade de um desfecho categórico (sim/não, sucesso/fracasso) via função logit — não a média de um desfecho contínuo, que é o caso da regressão linear."},
-    {t:"Por que correlação não implica causação?",
-     o:["Pode haver variável confundidora ou causalidade reversa por trás da associação","Porque o r nunca é confiável","Porque só vale para amostras grandes","Porque Pearson é um teste não-paramétrico"],
-     c:0, who:"huginn",
-     e:"Associação é simétrica e cega a mecanismos. Sem desenho adequado (experimento, controle de confundidores, lógica temporal), o r não distingue X→Y de Y→X nem de um Z que cause os dois."},
-   ]},
+ {
+  "id": "rep",
+  "nome": "Reino da Replicação",
+  "glyph": "ᛟ",
+  "cor": "var(--r-rep)",
+  "corHex": "#b07cd6",
+  "tema": "Crise da replicação · QRPs · ciência aberta · pré-registro",
+  "q": [
+   {
+    "t": "O que melhor caracteriza p-hacking?",
+    "o": [
+     "Explorar os graus de liberdade da análise até a significância aparecer",
+     "Pré-registrar as hipóteses antes de coletar",
+     "Relatar o tamanho de efeito com IC",
+     "Aumentar o N planejado de antemão"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "São os 'researcher degrees of freedom' usados a favor do p: parar a coleta na hora certa, escolher covariáveis, transformar variáveis. O pré-registro é o antídoto."
+   },
+   {
+    "t": "HARKing consiste em:",
+    "o": [
+     "Aumentar o poder do teste",
+     "Formular a hipótese após ver os resultados e apresentá-la como a priori",
+     "Harmonizar escalas entre estudos",
+     "Aplicar a correção de Bonferroni"
+    ],
+    "c": 1,
+    "who": "muninn",
+    "e": "Hypothesizing After the Results are Known: transforma um achado exploratório em 'confirmatório', inflando os falsos positivos."
+   },
+   {
+    "t": "A principal função do pré-registro é:",
+    "o": [
+     "Garantir que o p fique abaixo de 0,05",
+     "Aumentar a amostra automaticamente",
+     "Distinguir análises confirmatórias de exploratórias",
+     "Dispensar a revisão por pares"
+    ],
+    "c": 2,
+    "who": "huginn",
+    "e": "Ele não proíbe explorar — torna honesto quando você testa uma previsão versus quando garimpa padrões."
+   },
+   {
+    "t": "Qual a diferença entre reprodutibilidade e replicabilidade?",
+    "o": [
+     "Reprodutibilidade é obter os mesmos resultados com os mesmos dados e código; replicabilidade é obtê-los com dados novos",
+     "São sinônimos exatos",
+     "Reprodutibilidade exige nova coleta; replicabilidade não",
+     "Replicabilidade só vale para estudos qualitativos"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Reproduzir testa o pipeline analítico; replicar testa se o efeito reaparece em dados novos."
+   },
+   {
+    "t": "Parar a coleta assim que p<0,05 (optional stopping) é problemático porque:",
+    "o": [
+     "Infla a taxa de erro tipo I bem acima do α nominal",
+     "Reduz o tamanho de efeito",
+     "Viola a normalidade",
+     "Exige bootstrap"
+    ],
+    "c": 0,
+    "who": "huginn",
+    "e": "Cada 'espiada' é uma chance extra de cruzar o limiar por acaso; sem correção, o α real dispara."
+   },
+   {
+    "t": "O 'jardim dos caminhos que se bifurcam' (Gelman) refere-se a:",
+    "o": [
+     "Um teste não-paramétrico",
+     "Decisões analíticas flexíveis que, mesmo sem má-fé, inflam falsos positivos",
+     "Um tipo de meta-análise",
+     "Um gráfico de resíduos"
+    ],
+    "c": 1,
+    "who": "muninn",
+    "e": "Mesmo sem p-hacking deliberado, escolhas dependentes dos dados criam multiplicidade implícita."
+   },
+   {
+    "t": "O viés de publicação (file drawer) significa que:",
+    "o": [
+     "Estudos significativos têm mais chance de serem publicados que os nulos",
+     "Periódicos publicam apenas réplicas",
+     "Dados nulos são sempre fraudados",
+     "Amostras grandes não são aceitas"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "A literatura fica enviesada para efeitos positivos, distorcendo meta-análises e a percepção de evidência."
+   },
+   {
+    "t": "Em um Registered Report, a decisão de publicar é tomada principalmente:",
+    "o": [
+     "Após ver os resultados",
+     "Com base no tamanho do p",
+     "Antes da coleta, avaliando pergunta e método (in-principle acceptance)",
+     "Pelo número de citações"
+    ],
+    "c": 2,
+    "who": "muninn",
+    "e": "O aceite ocorre antes dos dados, então resultados nulos não são penalizados — corta o viés de publicação na raiz."
+   },
+   {
+    "t": "Simmons, Nelson e Simonsohn (2011) mostraram que flexibilidade não declarada na análise:",
+    "o": [
+     "Permite obter 'significância' para quase qualquer hipótese, até absurdas",
+     "Sempre reduz o poder",
+     "Elimina o erro tipo II",
+     "Só afeta estudos qualitativos"
+    ],
+    "c": 0,
+    "who": "huginn",
+    "e": "Eles 'provaram' efeitos impossíveis para demonstrar como QRPs fabricam achados — o célebre False-Positive Psychology."
+   },
+   {
+    "t": "Para Gigerenzer, o 'ritual da nulidade' é:",
+    "o": [
+     "Aplicar mecanicamente o NHST sem pensamento estatístico",
+     "Usar inferência bayesiana",
+     "Relatar tamanhos de efeito",
+     "Pré-registrar o estudo"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "O ritual: rodar o teste, olhar p<0,05 e declarar vitória — sem julgar hipóteses, efeito ou contexto."
+   },
+   {
+    "t": "Disponibilizar dados e código abertos serve sobretudo para:",
+    "o": [
+     "Permitir verificação independente e reanálise",
+     "Aumentar o tamanho de efeito",
+     "Garantir significância",
+     "Substituir o pré-registro"
+    ],
+    "c": 0,
+    "who": "huginn",
+    "e": "Transparência permite reproduzir o pipeline e detectar erros — um pilar da ciência aberta."
+   },
+   {
+    "t": "O grande projeto de replicação em psicologia (OSC, 2015) encontrou que:",
+    "o": [
+     "Todos os efeitos replicaram",
+     "Cerca de metade ou menos dos efeitos replicou",
+     "Nenhum efeito replicou",
+     "A replicação não pôde ser medida"
+    ],
+    "c": 1,
+    "who": "muninn",
+    "e": "Boa parte dos efeitos originais não reapareceu, ou veio bem menor — combustível do debate sobre a crise."
+   },
+   {
+    "t": "Uma replicação direta difere de uma conceitual porque:",
+    "o": [
+     "A direta repete o método o mais fielmente possível; a conceitual testa a mesma ideia com outro método",
+     "A conceitual usa os mesmos dados",
+     "A direta muda a teoria",
+     "São sinônimos"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Direta testa o procedimento; conceitual testa a robustez da ideia a outras operacionalizações."
+   },
+   {
+    "t": "ThorMento sussurra: 'colete mais 10 sujeitos e teste de novo; se der significativo, pare.' Isso é:",
+    "o": [
+     "Optional stopping — infla o erro tipo I",
+     "Justificativa de N por precisão",
+     "Pré-registro",
+     "Bootstrap"
+    ],
+    "c": 0,
+    "who": "huginn",
+    "e": "Parar condicionado ao resultado é exatamente o QRP que dispara falsos positivos. Odin Dinho fixaria o N antes."
+   },
+   {
+    "t": "Estudos 'many-analysts' (vários times analisam os mesmos dados) revelam que:",
+    "o": [
+     "Todos chegam ao mesmo resultado",
+     "Escolhas analíticas razoáveis levam a conclusões divergentes",
+     "Dados abertos são inúteis",
+     "O p é sempre 0,05"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "A variabilidade entre analistas mostra quanto a 'verdade' depende de decisões defensáveis — daí declará-las."
+   },
+   {
+    "t": "As 'Questionable Research Practices' (QRPs) situam-se:",
+    "o": [
+     "Numa zona cinzenta entre a prática correta e a fraude declarada",
+     "Apenas na fabricação de dados",
+     "Apenas em erros de digitação",
+     "Fora do controle do pesquisador"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Não são fraude pura, mas distorcem a evidência: arredondar p, omitir condições, selecionar variáveis."
+   },
+   {
+    "t": "Amostras 'WEIRD' (ocidentais, educadas, industrializadas, ricas, democráticas) ameaçam principalmente:",
+    "o": [
+     "A normalidade",
+     "A validade externa / generalização",
+     "O cálculo do p",
+     "A homogeneidade de variância"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "Se quase toda a evidência vem de um nicho populacional, generalizar para a humanidade é frágil."
+   },
+   {
+    "t": "'Práticas questionáveis de mensuração' incluem:",
+    "o": [
+     "Não relatar como variáveis foram medidas ou alterar escalas sem justificar",
+     "Usar escalas validadas",
+     "Pré-registrar o instrumento",
+     "Relatar a confiabilidade"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "A flexibilidade na medida é tão perigosa quanto na análise — e costuma ser menos vigiada."
+   },
+   {
+    "t": "A análise de p-curve examina a distribuição de p-valores significativos para:",
+    "o": [
+     "Aumentar o poder",
+     "Avaliar se um conjunto de estudos tem valor evidencial real ou sinais de p-hacking",
+     "Calcular o d de Cohen",
+     "Substituir a meta-análise"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "Uma p-curve com muitos p logo abaixo de 0,05 (assimetria à esquerda) sugere garimpagem."
+   },
+   {
+    "t": "Korbmacher et al. (2023) argumentam que a crise da replicação:",
+    "o": [
+     "Impulsionou mudanças positivas: pré-registro, dados abertos, Registered Reports",
+     "Não teve efeito algum",
+     "Acabou com a estatística",
+     "Só piorou as práticas"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "A 'crise' funcionou como reforma: muito do que hoje é boa prática nasceu desse abalo."
+   }
+  ]
+ },
+ {
+  "id": "hip",
+  "nome": "Reino das Hipóteses",
+  "glyph": "ᚺ",
+  "cor": "var(--r-hip)",
+  "corHex": "#6fa8dc",
+  "tema": "Teste de hipóteses · p-valor · IC · effect size · poder · justificativa de N",
+  "q": [
+   {
+    "t": "Um IC de 95% para a diferença de médias é [0,2; 4,8]. A melhor leitura é:",
+    "o": [
+     "Os dados são compatíveis com efeitos de 0,2 a 4,8; o zero ficou fora, mas valores próximos de zero ainda são plausíveis",
+     "Há 95% de probabilidade de o efeito verdadeiro estar nesse intervalo",
+     "O efeito é grande e certamente importante na prática",
+     "Como não inclui o zero, está provado que H1 é verdadeira"
+    ],
+    "c": 0,
+    "who": "huginn",
+    "e": "O IC é um intervalo de valores compatíveis com os dados. A interpretação probabilística do parâmetro é a falácia frequentista clássica — e 'fora do zero' não é 'importante'."
+   },
+   {
+    "t": "ThorMento decreta: 'p = 0,06, logo não há efeito nenhum.' O erro é:",
+    "o": [
+     "Tratar ausência de significância como evidência de ausência de efeito",
+     "Ter usado α = 0,05",
+     "Reportar o p-valor exato",
+     "Ter calculado o IC"
+    ],
+    "c": 0,
+    "who": "huginn",
+    "e": "Ausência de evidência não é evidência de ausência. Com p=0,06 o IC provavelmente cruza o zero por pouco — inconclusivo, não 'nulo'."
+   },
+   {
+    "t": "Justificar o N pela precisão significa:",
+    "o": [
+     "Planejar a amostra para atingir uma largura de IC (margem de erro) desejada",
+     "Coletar o máximo que o orçamento permitir",
+     "Parar a coleta assim que der significativo",
+     "Usar N = 30 por convenção"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Lakens (2022): o N pode ser justificado por precisão, poder, recursos ou pelo menor efeito de interesse — nunca por conveniência sem reflexão."
+   },
+   {
+    "t": "Por que reportar o tamanho de efeito é obrigatório, e não opcional?",
+    "o": [
+     "O p-valor depende do N e não informa a magnitude do efeito",
+     "O effect size substitui o IC",
+     "Ele garante a normalidade dos dados",
+     "Ele elimina a necessidade de teoria"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Com N grande, quase qualquer diferença vira 'significativa'. O tamanho de efeito responde à pergunta que importa — quão grande?"
+   },
+   {
+    "t": "O p-valor é, por definição:",
+    "o": [
+     "A probabilidade de obter dados tão ou mais extremos que os observados, supondo H0 verdadeira",
+     "A probabilidade de H0 ser verdadeira",
+     "A probabilidade de o resultado replicar",
+     "O tamanho do efeito"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "É P(dados|H0), não P(H0|dados). Confundir os dois é a falácia da probabilidade inversa."
+   },
+   {
+    "t": "Um p-valor pequeno (ex.: 0,01) NÃO significa que:",
+    "o": [
+     "Os dados são improváveis sob H0",
+     "O efeito é grande ou importante",
+     "O resultado é significativo a 0,05",
+     "Há evidência contra H0"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "Significância estatística não é magnitude: com N grande, efeitos triviais produzem p minúsculos."
+   },
+   {
+    "t": "Erro tipo I é:",
+    "o": [
+     "Rejeitar H0 quando ela é verdadeira (falso positivo)",
+     "Aceitar H0 quando é falsa",
+     "Calcular mal o d de Cohen",
+     "Usar amostra pequena"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Controlado por α. O tipo II (falso negativo) é não detectar um efeito que de fato existe."
+   },
+   {
+    "t": "O poder estatístico é a probabilidade de:",
+    "o": [
+     "Cometer erro tipo I",
+     "Detectar um efeito que de fato existe (1 − β)",
+     "H0 ser verdadeira",
+     "O IC incluir zero"
+    ],
+    "c": 1,
+    "who": "muninn",
+    "e": "Poder = 1 − β. Estudos subdimensionados falham em achar efeitos reais e inflam as estimativas que 'passam'."
+   },
+   {
+    "t": "O poder a priori de um teste depende de:",
+    "o": [
+     "α, tamanho de efeito esperado e N",
+     "Apenas do p observado",
+     "Apenas do N",
+     "Da escala do gráfico"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Fixados α e o efeito mínimo de interesse, o N é o que você ajusta para alcançar o poder desejado."
+   },
+   {
+    "t": "Em relação ao p-valor isolado, o intervalo de confiança:",
+    "o": [
+     "Esconde a magnitude do efeito",
+     "Mostra magnitude e precisão da estimativa, não só uma decisão binária",
+     "É menos informativo",
+     "Só serve quando H0 é verdadeira"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "O IC carrega direção, tamanho e incerteza — por isso a reforma estatística o prefere ao p sozinho."
+   },
+   {
+    "t": "Aumentar o N, mantendo o resto constante, tende a:",
+    "o": [
+     "Estreitar o intervalo de confiança (mais precisão)",
+     "Alargar o IC",
+     "Não mudar o IC",
+     "Inverter o sinal do efeito"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Precisão cresce com N: a margem de erro encolhe aproximadamente com 1/√N."
+   },
+   {
+    "t": "O 'menor efeito de interesse' (SESOI) serve para:",
+    "o": [
+     "Calcular o p-valor",
+     "Definir qual magnitude vale a pena detectar ou considerar relevante",
+     "Substituir o N",
+     "Garantir normalidade"
+    ],
+    "c": 1,
+    "who": "muninn",
+    "e": "Sem um SESOI, 'significativo' vira critério vazio; ele ancora poder, equivalência e relevância prática."
+   },
+   {
+    "t": "O limiar de 0,05 é:",
+    "o": [
+     "Uma convenção histórica, não uma lei da natureza",
+     "Um valor matematicamente ótimo",
+     "Exigido pela ASA",
+     "O tamanho de efeito mínimo"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Fisher o sugeriu como conveniência; tratá-lo como linha sagrada gera o 'efeito penhasco' entre 0,049 e 0,051."
+   },
+   {
+    "t": "O 'pensamento dicotômico' criticado pela nova estatística é:",
+    "o": [
+     "Usar intervalos de confiança",
+     "Reduzir tudo a significativo / não-significativo",
+     "Reportar tamanho de efeito",
+     "Pré-registrar"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "Cumming propõe pensar por estimação (quanto? com que incerteza?) em vez de um veredito sim/não."
+   },
+   {
+    "t": "O 'efeito penhasco' (cliff effect) descreve:",
+    "o": [
+     "A mudança abrupta de interpretação entre p=0,049 e p=0,051",
+     "Um tipo de outlier",
+     "Um gráfico de resíduos",
+     "Uma correção de múltiplas comparações"
+    ],
+    "c": 0,
+    "who": "huginn",
+    "e": "Dois resultados quase idênticos recebem leituras opostas só por cruzarem 0,05 — irracional."
+   },
+   {
+    "t": "Dizer 'p=0,03, logo há 97% de chance de H1 ser verdadeira' é:",
+    "o": [
+     "Uma conclusão correta",
+     "A falácia da probabilidade inversa",
+     "Um cálculo bayesiano válido",
+     "Equivalence testing"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "O p é P(dados|H0); convertê-lo em P(hipótese|dados) sem um prior é erro lógico."
+   },
+   {
+    "t": "A Declaração da ASA (2016) sobre p-valores afirma que:",
+    "o": [
+     "O p não mede a probabilidade da hipótese nem a importância do efeito",
+     "O p deve ser sempre 0,05",
+     "O NHST é o único método válido",
+     "Tamanhos de efeito são dispensáveis"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Seis princípios alertam contra o uso mecânico do p e pedem transparência e contexto."
+   },
+   {
+    "t": "Um resultado 'estatisticamente significativo' é necessariamente:",
+    "o": [
+     "Praticamente importante",
+     "Não necessariamente importante na prática",
+     "Sempre replicável",
+     "Sempre grande"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "Significância responde 'é distinguível de zero?', não 'importa?'. Quem responde isso é o tamanho de efeito + contexto."
+   },
+   {
+    "t": "Realizar muitos testes sem correção:",
+    "o": [
+     "Aumenta a chance de ao menos um falso positivo (erro família)",
+     "Reduz o erro tipo I",
+     "Não afeta o α",
+     "Aumenta o poder verdadeiro"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Com 20 testes a α=0,05, espera-se ~1 'significativo' só por acaso. Daí Bonferroni/Holm/FDR."
+   },
+   {
+    "t": "Lakens (2022) NÃO considera justificativa legítima de N:",
+    "o": [
+     "Por poder",
+     "Por precisão (largura de IC)",
+     "'Coletei até dar significativo'",
+     "Por recursos disponíveis, declarado de forma transparente"
+    ],
+    "c": 2,
+    "who": "huginn",
+    "e": "Qualquer justificativa transparente serve; parar condicionado ao resultado, não — é optional stopping."
+   }
+  ]
+ },
+ {
+  "id": "tt",
+  "nome": "Reino do Teste t",
+  "glyph": "ᛏ",
+  "cor": "var(--r-tt)",
+  "corHex": "#67c587",
+  "tema": "Teste t · TOST/equivalência · bootstrap · d de Cohen",
+  "q": [
+   {
+    "t": "O d de Cohen expressa:",
+    "o": [
+     "A diferença entre médias em unidades de desvio-padrão",
+     "A probabilidade de cometer erro tipo I",
+     "O tamanho de amostra necessário",
+     "A largura do intervalo de confiança"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "d = (M1 − M2) / DP combinado. Por ser padronizado, permite comparar efeitos entre estudos e escalas."
+   },
+   {
+    "t": "O teste de equivalência (TOST) responde a qual pergunta?",
+    "o": [
+     "Se o efeito é pequeno o bastante para ser praticamente nulo",
+     "Se o efeito é estatisticamente significativo",
+     "Se as variâncias dos grupos são iguais",
+     "Se a amostra é normal"
+    ],
+    "c": 0,
+    "who": "huginn",
+    "e": "TOST testa equivalência contra uma região definida pelo menor efeito de interesse (SESOI). Não-significância não é equivalência."
+   },
+   {
+    "t": "O bootstrap é especialmente útil quando:",
+    "o": [
+     "Não se quer assumir normalidade da distribuição amostral",
+     "A amostra é enorme e claramente normal",
+     "Se deseja diminuir o p-valor",
+     "Não há computador disponível"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "O bootstrap estima a distribuição amostral reamostrando os próprios dados, sem depender de normalidade."
+   },
+   {
+    "t": "O teste t pareado é indicado quando:",
+    "o": [
+     "As duas medidas vêm dos mesmos sujeitos (antes/depois, emparelhados)",
+     "Os grupos são independentes",
+     "Há três ou mais grupos",
+     "O desfecho é categórico"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "O pareado modela diferenças intra-sujeito; o independente compara grupos distintos."
+   },
+   {
+    "t": "A suposição de normalidade no teste t refere-se, a rigor, à:",
+    "o": [
+     "Normalidade da população em todos os casos",
+     "Normalidade da distribuição amostral da média",
+     "Normalidade dos p-valores",
+     "Igualdade das médias"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "Pelo TLC, com N razoável a distribuição da média tende à normal mesmo com dados brutos não-normais."
+   },
+   {
+    "t": "Por que o teste t costuma ser robusto a não-normalidade com amostras médias/grandes?",
+    "o": [
+     "O Teorema Central do Limite aproxima a distribuição da média à normal",
+     "Porque ele ignora a variância",
+     "Porque usa postos",
+     "Porque o p vira exato"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "O TLC é o que salva o t; em amostras muito pequenas e assimétricas, porém, a robustez falha."
+   },
+   {
+    "t": "O teste t de Welch é preferível quando:",
+    "o": [
+     "As variâncias dos grupos são desiguais",
+     "Os grupos são pareados",
+     "Há um único grupo",
+     "O desfecho é binário"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Welch não assume homogeneidade de variâncias e hoje é recomendado por muitos como padrão."
+   },
+   {
+    "t": "Usa-se a distribuição t em vez da z quando:",
+    "o": [
+     "O desvio-padrão populacional é desconhecido e estimado pela amostra",
+     "A amostra é gigantesca",
+     "O efeito é grande",
+     "Os dados são categóricos"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "A t tem caudas mais pesadas para acomodar a incerteza de estimar σ; converge à z com N grande."
+   },
+   {
+    "t": "No d de Cohen para grupos independentes, o denominador é:",
+    "o": [
+     "A média das duas médias",
+     "O desvio-padrão combinado (pooled) dos grupos",
+     "O erro-padrão",
+     "O N total"
+    ],
+    "c": 1,
+    "who": "muninn",
+    "e": "Padronizar pela dispersão combinada torna o d comparável entre estudos e instrumentos."
+   },
+   {
+    "t": "O g de Hedges difere do d de Cohen por:",
+    "o": [
+     "Corrigir o viés de superestimação em amostras pequenas",
+     "Usar postos",
+     "Exigir normalidade",
+     "Ser sempre maior que o d"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Para N pequeno o d infla um pouco; g aplica um fator de correção."
+   },
+   {
+    "t": "Reportar o IC do d de Cohen serve para:",
+    "o": [
+     "Esconder a incerteza",
+     "Mostrar a faixa plausível do tamanho de efeito",
+     "Calcular o p-valor",
+     "Garantir homogeneidade"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "Um d=0,5 com IC [0,05; 0,95] conta história muito diferente de d=0,5 com IC [0,45; 0,55]."
+   },
+   {
+    "t": "Por que um teste t não-significativo NÃO prova que 'não há diferença'?",
+    "o": [
+     "Ausência de significância pode ser só falta de poder; equivalência exige TOST contra um SESOI",
+     "Porque o t é sempre significativo",
+     "Porque o d é necessariamente zero",
+     "Porque os dados são pareados"
+    ],
+    "c": 0,
+    "who": "huginn",
+    "e": "Para afirmar 'equivalente', teste contra uma região de equivalência — não confie no nulo."
+   },
+   {
+    "t": "Em delineamento pareado, o 'dz' padroniza a diferença pela:",
+    "o": [
+     "Variabilidade das diferenças intra-sujeito",
+     "Variância entre grupos",
+     "Média geral da amostra",
+     "Amplitude total dos dados"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Cuidado ao comparar dz (pareado) com d (independente): usam denominadores distintos."
+   },
+   {
+    "t": "ThorMento dicotomiza uma variável contínua em 'alto/baixo' para rodar um teste t. O custo típico é:",
+    "o": [
+     "Mais poder estatístico",
+     "Perda de informação e de poder",
+     "Normalidade garantida",
+     "Nenhum custo"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "Cortar contínuas joga fora variabilidade; Odin Dinho manteria a variável contínua, p.ex. via regressão."
+   },
+   {
+    "t": "Um outlier extremo afeta o teste t porque:",
+    "o": [
+     "Médias e desvios-padrão são sensíveis a valores extremos",
+     "Postos são sensíveis a outliers",
+     "O t usa medianas",
+     "Outliers não afetam o t"
+    ],
+    "c": 0,
+    "who": "huginn",
+    "e": "Métodos baseados em média sofrem; alternativas robustas (médias aparadas, bootstrap) ajudam."
+   },
+   {
+    "t": "Métodos robustos, como médias aparadas, buscam:",
+    "o": [
+     "Aumentar o erro tipo I",
+     "Reduzir a influência de caudas pesadas e outliers",
+     "Eliminar o tamanho de efeito",
+     "Exigir N=30"
+    ],
+    "c": 1,
+    "who": "muninn",
+    "e": "Sacrificam um pouco de eficiência sob normalidade perfeita em troca de estabilidade no mundo real."
+   },
+   {
+    "t": "Mantendo a diferença de médias e a variância, aumentar o N faz o t:",
+    "o": [
+     "Crescer (e o p diminuir), pois o erro-padrão encolhe",
+     "Diminuir",
+     "Permanecer idêntico",
+     "Ficar negativo"
+    ],
+    "c": 0,
+    "who": "huginn",
+    "e": "Por isso 'significativo' e 'grande' não são sinônimos: o N infla a estatística sem mudar o efeito real."
+   },
+   {
+    "t": "O erro-padrão da média mede:",
+    "o": [
+     "A dispersão dos dados brutos",
+     "A precisão da estimativa da média (quanto ela varia entre amostras)",
+     "O tamanho de efeito",
+     "O p-valor"
+    ],
+    "c": 1,
+    "who": "muninn",
+    "e": "EP = DP/√N. Não confunda com o desvio-padrão, que descreve a dispersão dos indivíduos."
+   },
+   {
+    "t": "Um relato de teste t alinhado à nova estatística inclui idealmente:",
+    "o": [
+     "A diferença de médias, seu IC e um tamanho de efeito (d) com IC",
+     "Apenas 'p<0,05'",
+     "Somente o valor de t",
+     "Apenas a média de um dos grupos"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Estimação acima de decisão binária: magnitude, precisão e padronização contam a história completa."
+   },
+   {
+    "t": "O teste t de uma amostra (one-sample) compara:",
+    "o": [
+     "A média de uma amostra a um valor de referência fixo",
+     "Duas amostras independentes",
+     "Três ou mais grupos",
+     "Duas variâncias"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Útil para checar se uma média difere de um valor teórico — por exemplo, o ponto neutro de uma escala Likert."
+   }
+  ]
+ },
+ {
+  "id": "ano",
+  "nome": "Reino da ANOVA",
+  "glyph": "ᚨ",
+  "cor": "var(--r-ano)",
+  "corHex": "#e0a458",
+  "tema": "ANOVA · post hoc · η²/η²p/ω² · poder a priori vs. observado",
+  "q": [
+   {
+    "t": "O η²p (eta quadrado parcial) representa:",
+    "o": [
+     "A proporção de variância atribuída ao fator, descontando os outros fatores",
+     "A probabilidade de erro tipo II",
+     "Sempre o mesmo valor que o η² simples",
+     "Um tipo de teste post hoc"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "η²p isola a variância de um fator removendo a dos demais do denominador; por isso costuma ser maior que o η²."
+   },
+   {
+    "t": "Por que aplicar testes post hoc após uma ANOVA significativa?",
+    "o": [
+     "A ANOVA acusa que há diferença, mas não diz entre quais grupos; o post hoc localiza controlando o erro família",
+     "Para aumentar o poder do teste",
+     "Para corrigir a falta de normalidade",
+     "Para calcular o d de Cohen"
+    ],
+    "c": 0,
+    "who": "huginn",
+    "e": "Um F significativo é um alarme geral; o post hoc diz onde estão as diferenças sem inflar falsos positivos."
+   },
+   {
+    "t": "Calcular 'poder observado' a partir do p obtido é problemático porque:",
+    "o": [
+     "É uma função direta do p-valor e não acrescenta informação nova",
+     "É a melhor forma de planejar a amostra",
+     "Sempre resulta em exatamente 0,80",
+     "Substitui o tamanho de efeito"
+    ],
+    "c": 0,
+    "who": "huginn",
+    "e": "Odin Dinho avisa: poder se planeja a priori. O poder observado é redundante com o p — ThorMento o cita para 'salvar' resultados."
+   },
+   {
+    "t": "A estatística F na ANOVA é, em essência:",
+    "o": [
+     "A razão entre variância entre grupos e variância dentro dos grupos",
+     "A diferença de médias",
+     "O tamanho de efeito",
+     "O erro-padrão"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "F grande sugere que a variação entre grupos supera o ruído interno — mas não diz quais grupos diferem."
+   },
+   {
+    "t": "Um teste F 'omnibus' significativo indica:",
+    "o": [
+     "Que todos os grupos diferem entre si",
+     "Que há ao menos uma diferença entre as médias, sem dizer onde",
+     "Que H0 é verdadeira",
+     "O valor do η²"
+    ],
+    "c": 1,
+    "who": "muninn",
+    "e": "É um alarme geral; a localização das diferenças vem dos contrastes ou do post hoc."
+   },
+   {
+    "t": "Com apenas dois grupos, a ANOVA one-way:",
+    "o": [
+     "Equivale ao teste t (F = t²)",
+     "Dá resultado oposto ao t",
+     "Não pode ser usada",
+     "Exige medidas repetidas"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "São o mesmo teste reparametrizado; a ANOVA generaliza o t para três ou mais grupos."
+   },
+   {
+    "t": "O ω² (ômega quadrado) é preferível ao η² porque:",
+    "o": [
+     "É sempre maior",
+     "É um estimador menos enviesado da variância explicada na população",
+     "Dispensa o F",
+     "Ignora o N"
+    ],
+    "c": 1,
+    "who": "muninn",
+    "e": "O η² superestima em amostras pequenas; o ω² corrige parte desse viés."
+   },
+   {
+    "t": "A suposição de esfericidade aparece na ANOVA de:",
+    "o": [
+     "Medidas repetidas",
+     "Grupos independentes one-way",
+     "Welch",
+     "Logística"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Violada, infla o erro tipo I; correções de Greenhouse-Geisser ou Huynh-Feldt ajustam os graus de liberdade."
+   },
+   {
+    "t": "O teste de Mauchly avalia:",
+    "o": [
+     "Normalidade dos resíduos",
+     "Esfericidade em medidas repetidas",
+     "Homogeneidade entre grupos independentes",
+     "Linearidade"
+    ],
+    "c": 1,
+    "who": "muninn",
+    "e": "Significativo, sugere violar a esfericidade — aplique uma correção em vez de ignorar."
+   },
+   {
+    "t": "Numa ANOVA fatorial, uma interação significativa indica que:",
+    "o": [
+     "O efeito de um fator depende do nível do outro",
+     "Os dois fatores são independentes",
+     "Não há efeitos principais",
+     "As variâncias diferem"
+    ],
+    "c": 0,
+    "who": "huginn",
+    "e": "Com interação, interpretar efeitos principais isoladamente pode enganar — olhe os efeitos simples."
+   },
+   {
+    "t": "Quando há interação forte, os efeitos principais:",
+    "o": [
+     "Devem ser sempre interpretados primeiro",
+     "Podem ser enganosos e pedem análise de efeitos simples",
+     "Não existem",
+     "São iguais à interação"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "A média marginal pode esconder padrões opostos entre subgrupos."
+   },
+   {
+    "t": "Correções como Tukey ou Bonferroni no post hoc servem para:",
+    "o": [
+     "Controlar o erro tipo I acumulado nas múltiplas comparações",
+     "Aumentar o poder",
+     "Garantir esfericidade",
+     "Calcular o η²"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Sem controle, comparar todos os pares infla a chance de falsos positivos."
+   },
+   {
+    "t": "Contrastes planejados diferem de post hoc porque:",
+    "o": [
+     "São decididos após ver os dados",
+     "São hipóteses específicas definidas a priori, com mais poder",
+     "Não controlam erro algum",
+     "Só valem para dois grupos"
+    ],
+    "c": 1,
+    "who": "muninn",
+    "e": "Testar previsões pré-definidas é mais poderoso e honesto do que varrer todos os pares depois."
+   },
+   {
+    "t": "O poder a priori na ANOVA deve ser calculado:",
+    "o": [
+     "Antes da coleta, a partir do efeito mínimo de interesse",
+     "Depois, a partir do p observado",
+     "A partir do η² observado na amostra",
+     "Nunca"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Planejar poder antes evita estudos subdimensionados; 'poder observado' depois é redundante com o p."
+   },
+   {
+    "t": "A homogeneidade de variâncias entre grupos pode ser checada por:",
+    "o": [
+     "Teste de Mauchly",
+     "Teste de Levene",
+     "Durbin-Watson",
+     "Apenas Shapiro-Wilk"
+    ],
+    "c": 1,
+    "who": "muninn",
+    "e": "Levene significativo sugere variâncias desiguais; a ANOVA de Welch é alternativa robusta."
+   },
+   {
+    "t": "A ANOVA de Welch é indicada quando:",
+    "o": [
+     "As variâncias entre grupos são desiguais",
+     "Há medidas repetidas",
+     "O desfecho é binário",
+     "Só existem dois grupos pareados"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Assim como no teste t, Welch relaxa a suposição de homogeneidade de variâncias."
+   },
+   {
+    "t": "Reportar η²p sem identificar que é parcial pode:",
+    "o": [
+     "Não ter efeito algum",
+     "Confundir leitores, pois η²p ≠ η²",
+     "Aumentar o poder",
+     "Violar a esfericidade"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "Os η²p de um desenho fatorial podem somar mais de 100% — por isso sempre identifique a métrica."
+   },
+   {
+    "t": "Análise de efeitos simples consiste em:",
+    "o": [
+     "Examinar o efeito de um fator dentro de cada nível do outro",
+     "Remover outliers",
+     "Testar a normalidade",
+     "Calcular o erro-padrão"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "É o desdobramento natural de uma interação significativa."
+   },
+   {
+    "t": "ThorMento roda 12 ANOVAs separadas e relata só as significativas. O problema central é:",
+    "o": [
+     "Falta de normalidade",
+     "Inflação do erro tipo I e relato seletivo",
+     "Esfericidade violada",
+     "Poder excessivo"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "Múltiplos testes + cherry-picking = falsos positivos quase garantidos. Odin Dinho pré-registraria os contrastes."
+   },
+   {
+    "t": "Uma vantagem da ANOVA de medidas repetidas é:",
+    "o": [
+     "Remover a variância entre sujeitos, ganhando poder",
+     "Dispensar todas as suposições",
+     "Eliminar o erro tipo I",
+     "Não precisar de tamanho de efeito"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Cada sujeito é seu próprio controle — em troca, surge a exigência de esfericidade."
+   }
+  ]
+ },
+ {
+  "id": "np",
+  "nome": "Reino Não-Paramétrico",
+  "glyph": "ᚾ",
+  "cor": "var(--r-np)",
+  "corHex": "#5cc4b8",
+  "tema": "Mann-Whitney · Wilcoxon · Kruskal-Wallis · Friedman · robustez vs. poder",
+  "q": [
+   {
+    "t": "O teste de Mann-Whitney é a alternativa não-paramétrica a qual teste?",
+    "o": [
+     "Teste t para amostras independentes",
+     "ANOVA de medidas repetidas",
+     "Correlação de Pearson",
+     "Regressão logística"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Mann-Whitney (U) compara dois grupos independentes por postos, sem exigir normalidade. O par pareado é o Wilcoxon."
+   },
+   {
+    "t": "Recorrer ao não-paramétrico 'por segurança', mesmo com os pressupostos atendidos, tende a:",
+    "o": [
+     "Reduzir o poder do teste sem necessidade",
+     "Sempre aumentar o poder",
+     "Eliminar o erro tipo I",
+     "Garantir a normalidade"
+    ],
+    "c": 0,
+    "who": "huginn",
+    "e": "Quando os pressupostos valem, o teste paramétrico costuma ser mais poderoso; trocar 'por via das dúvidas' custa sensibilidade."
+   },
+   {
+    "t": "Kruskal-Wallis está para a ANOVA assim como Mann-Whitney está para:",
+    "o": [
+     "O teste t para amostras independentes",
+     "O teste t pareado",
+     "O qui-quadrado",
+     "A regressão linear"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Kruskal-Wallis generaliza o Mann-Whitney para três ou mais grupos independentes."
+   },
+   {
+    "t": "O teste de Wilcoxon dos postos sinalizados é a alternativa não-paramétrica ao:",
+    "o": [
+     "Teste t pareado",
+     "Teste t independente",
+     "ANOVA fatorial",
+     "Qui-quadrado"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Para medidas emparelhadas quando a normalidade das diferenças é duvidosa."
+   },
+   {
+    "t": "O teste de Friedman corresponde, no mundo não-paramétrico, à:",
+    "o": [
+     "ANOVA one-way independente",
+     "ANOVA de medidas repetidas",
+     "Correlação de Pearson",
+     "Regressão"
+    ],
+    "c": 1,
+    "who": "muninn",
+    "e": "Compara três ou mais condições medidas nos mesmos sujeitos, via postos."
+   },
+   {
+    "t": "Testes não-paramétricos clássicos baseiam-se principalmente em:",
+    "o": [
+     "Postos (ordenação) dos dados",
+     "Médias e variâncias",
+     "Resíduos do modelo",
+     "Verossimilhança normal"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Trabalhar com postos os torna pouco sensíveis a outliers e a distribuições assimétricas."
+   },
+   {
+    "t": "Afirmar que o Mann-Whitney 'testa a igualdade de medianas' é:",
+    "o": [
+     "Sempre rigorosamente verdadeiro",
+     "Uma simplificação: a rigor testa se uma distribuição tende a gerar valores maiores",
+     "Falso em qualquer situação",
+     "Equivalente ao teste t"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "Só sob suposições de mesma forma e dispersão a leitura por medianas é exata."
+   },
+   {
+    "t": "Quando os pressupostos paramétricos são atendidos, o teste não-paramétrico correspondente costuma ter:",
+    "o": [
+     "Poder ligeiramente menor",
+     "Poder muito maior",
+     "Sempre o mesmo p",
+     "Erro tipo I igual a zero"
+    ],
+    "c": 0,
+    "who": "huginn",
+    "e": "A perda de eficiência é o preço por abrir mão das suposições."
+   },
+   {
+    "t": "Rodar um teste de normalidade e, conforme o resultado, escolher entre t e Mann-Whitney é criticado porque:",
+    "o": [
+     "Aumenta o poder",
+     "É uma decisão dependente dos dados que distorce as taxas de erro",
+     "Garante normalidade",
+     "Elimina outliers"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "Esse 'pré-teste condicional' é mais um grau de liberdade do pesquisador; decida o método a priori."
+   },
+   {
+    "t": "Empates (ties) nos dados afetam testes de postos porque:",
+    "o": [
+     "Exigem ajuste no cálculo das estatísticas de postos",
+     "Tornam o teste paramétrico",
+     "Eliminam o p-valor",
+     "Não têm efeito algum"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Muitos empates pedem correções; os softwares aplicam ajustes automáticos."
+   },
+   {
+    "t": "Para dados genuinamente ordinais (ex.: Likert tratada como ordinal), testes de postos são atraentes porque:",
+    "o": [
+     "Assumem intervalos iguais entre categorias",
+     "Não pressupõem distâncias iguais entre categorias",
+     "Exigem normalidade",
+     "Calculam médias diretamente"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "Eles respeitam a ordem sem fingir que a distância entre '2' e '3' é igual à entre '4' e '5'."
+   },
+   {
+    "t": "Testes de permutação obtêm o p:",
+    "o": [
+     "Reorganizando os rótulos dos grupos para construir a distribuição nula empírica",
+     "Assumindo a t de Student",
+     "Usando apenas a mediana",
+     "Pela tabela da normal padrão"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "São flexíveis e exatos sob a hipótese de permutabilidade — primos do bootstrap."
+   },
+   {
+    "t": "O coeficiente de Spearman (rho) mede:",
+    "o": [
+     "Associação linear bruta",
+     "Associação monotônica via postos",
+     "Diferença de médias",
+     "Variância explicada"
+    ],
+    "c": 1,
+    "who": "muninn",
+    "e": "Captura relações que sobem/descem consistentemente, mesmo não-lineares, e resiste a outliers."
+   },
+   {
+    "t": "Um tamanho de efeito apropriado para o Mann-Whitney é:",
+    "o": [
+     "A correlação rank-biserial (ou r derivado de Z)",
+     "O d de Cohen sobre as médias",
+     "O η² de medidas repetidas",
+     "O R² ajustado"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Mesmo no mundo dos postos, relate magnitude — não pare no p-valor."
+   },
+   {
+    "t": "Testes não-paramétricos NÃO são totalmente 'livres de suposições'; por exemplo:",
+    "o": [
+     "Exigem normalidade da população",
+     "Frequentemente assumem formas/dispersões semelhantes para certas interpretações",
+     "Exigem variâncias exatamente iguais",
+     "Dispensam a independência das observações"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "A independência das observações, por exemplo, continua sendo necessária."
+   },
+   {
+    "t": "Em amostras muito pequenas, testes não-paramétricos:",
+    "o": [
+     "Podem ter poder baixo e p-valores discretos (poucos valores possíveis)",
+     "São sempre superiores",
+     "Garantem significância",
+     "Eliminam o erro tipo II"
+    ],
+    "c": 0,
+    "who": "huginn",
+    "e": "Com N minúsculo, a distribuição de postos é grosseira; versões exatas ou bootstrap podem ajudar."
+   },
+   {
+    "t": "O teste do sinal (sign test) usa apenas:",
+    "o": [
+     "As magnitudes exatas das diferenças",
+     "A direção (sinal) das diferenças",
+     "As médias dos grupos",
+     "As variâncias"
+    ],
+    "c": 1,
+    "who": "muninn",
+    "e": "É simples e robusto, mas descarta a magnitude — daí ter menos poder que o Wilcoxon."
+   },
+   {
+    "t": "Diante de não-normalidade, uma alternativa moderna aos testes de postos é:",
+    "o": [
+     "Bootstrap / métodos de reamostragem sobre a estatística de interesse",
+     "Aumentar o α",
+     "Dicotomizar a variável",
+     "Ignorar os outliers"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "O bootstrap preserva a escala original e fornece ICs sem assumir normalidade."
+   },
+   {
+    "t": "ThorMento descarta o teste t porque o histograma 'não parece perfeitamente normal', com N=200. Odin Dinho pondera:",
+    "o": [
+     "Concordo, use sempre o não-paramétrico",
+     "Com N grande o TLC torna o t robusto; trocar pode só custar poder",
+     "Normalidade da população é sempre obrigatória",
+     "Melhor dicotomizar a variável"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "Normalidade importa na distribuição amostral, não no histograma bruto — e o TLC ajuda com N grande."
+   },
+   {
+    "t": "Para associação entre duas variáveis categóricas nominais, o teste indicado é:",
+    "o": [
+     "Qui-quadrado de independência",
+     "Mann-Whitney",
+     "Wilcoxon pareado",
+     "ANOVA"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Postos servem a ordinais/contínuas; nominais pedem qui-quadrado (ou exato de Fisher em células pequenas)."
+   }
+  ]
+ },
+ {
+  "id": "reg",
+  "nome": "Reino da Regressão",
+  "glyph": "ᚱ",
+  "cor": "var(--r-reg)",
+  "corHex": "#d98ab0",
+  "tema": "Correlação · regressão linear/múltipla · diagnóstico de resíduos · logística · bayesiana",
+  "q": [
+   {
+    "t": "Um r de Pearson alto, mas com nuvem de pontos claramente curva no gráfico, indica que:",
+    "o": [
+     "Pearson capta apenas a associação linear; é indispensável inspecionar o gráfico",
+     "A correlação foi calculada errada",
+     "A relação é perfeita",
+     "Não existe associação alguma"
+    ],
+    "c": 0,
+    "who": "huginn",
+    "e": "O quarteto de Anscombe existe para lembrar disto: sempre olhe o gráfico de dispersão antes de confiar no r."
+   },
+   {
+    "t": "Diagnosticar os resíduos de uma regressão serve para:",
+    "o": [
+     "Verificar pressupostos como linearidade, homocedasticidade e normalidade dos resíduos",
+     "Aumentar o R² do modelo",
+     "Calcular o p-valor dos coeficientes",
+     "Definir o tamanho da amostra"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Os resíduos são onde os pressupostos se revelam: padrões em funil ou caudas pesadas avisam que algo precisa de ajuste."
+   },
+   {
+    "t": "A regressão logística é indicada quando a variável-desfecho é:",
+    "o": [
+     "Categórica / binária",
+     "Contínua e normalmente distribuída",
+     "Sempre contínua",
+     "Uma contagem de eventos raros apenas"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "A logística modela a probabilidade de um desfecho categórico via função logit, não a média de um contínuo."
+   },
+   {
+    "t": "Por que correlação não implica causação?",
+    "o": [
+     "Pode haver variável confundidora ou causalidade reversa por trás da associação",
+     "Porque o r nunca é confiável",
+     "Porque só vale para amostras grandes",
+     "Porque Pearson é não-paramétrico"
+    ],
+    "c": 0,
+    "who": "huginn",
+    "e": "Associação é simétrica e cega a mecanismos; sem desenho adequado, o r não distingue X→Y de Y→X nem de um Z comum."
+   },
+   {
+    "t": "O coeficiente de correlação de Pearson varia entre:",
+    "o": [
+     "−1 e +1",
+     "0 e 1",
+     "−∞ e +∞",
+     "0 e 100"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "O sinal indica a direção; o módulo, a força da associação linear."
+   },
+   {
+    "t": "O R² em regressão linear representa:",
+    "o": [
+     "A inclinação da reta",
+     "A proporção da variância do desfecho explicada pelo modelo",
+     "O p-valor do teste",
+     "O erro-padrão da estimativa"
+    ],
+    "c": 1,
+    "who": "muninn",
+    "e": "R²=0,30 significa 30% da variância explicada — não que a relação seja 'forte' em termos práticos."
+   },
+   {
+    "t": "O coeficiente (b) de um preditor na regressão linear indica:",
+    "o": [
+     "A mudança esperada no desfecho por unidade do preditor, mantendo os demais constantes",
+     "A correlação bruta entre as variáveis",
+     "O valor do R²",
+     "O intercepto"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Em regressão múltipla é o efeito 'parcial', controlando os outros preditores."
+   },
+   {
+    "t": "Coeficientes padronizados (beta) servem para:",
+    "o": [
+     "Calcular o p-valor",
+     "Comparar a importância relativa de preditores em escalas diferentes",
+     "Garantir normalidade",
+     "Medir multicolinearidade"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "Ao colocar tudo em desvios-padrão, viram comparáveis — com a ressalva de que dependem das variâncias amostrais."
+   },
+   {
+    "t": "Na regressão linear, a suposição de normalidade aplica-se a:",
+    "o": [
+     "Aos resíduos, não às variáveis brutas",
+     "À variável preditora",
+     "Ao desfecho bruto em todos os casos",
+     "Aos coeficientes estimados"
+    ],
+    "c": 0,
+    "who": "huginn",
+    "e": "São os resíduos que devem se distribuir aproximadamente normais em torno de zero."
+   },
+   {
+    "t": "Homocedasticidade significa que:",
+    "o": [
+     "A relação é estritamente linear",
+     "A variância dos resíduos é constante ao longo dos valores previstos",
+     "Não há outliers nos dados",
+     "Os preditores são independentes"
+    ],
+    "c": 1,
+    "who": "muninn",
+    "e": "Resíduos em formato de funil indicam heterocedasticidade, ameaçando os erros-padrão e os testes."
+   },
+   {
+    "t": "Multicolinearidade alta entre preditores:",
+    "o": [
+     "Infla os erros-padrão e desestabiliza os coeficientes",
+     "Aumenta o R² verdadeiro",
+     "Melhora a interpretação dos efeitos",
+     "Não tem efeito algum"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "O VIF diagnostica; preditores muito correlacionados disputam a mesma variância."
+   },
+   {
+    "t": "O quarteto de Anscombe ilustra que:",
+    "o": [
+     "O r é sempre confiável",
+     "Conjuntos com estatísticas idênticas podem ter padrões visuais muito diferentes",
+     "A regressão dispensa gráficos",
+     "Outliers nunca importam"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "Por isso a inspeção gráfica (dispersão, resíduos) é inseparável da regressão."
+   },
+   {
+    "t": "Prever o desfecho para valores de X muito fora do intervalo observado é arriscado porque:",
+    "o": [
+     "Não há garantia de que a relação se mantenha fora dos dados (extrapolação)",
+     "O R² aumenta indevidamente",
+     "Os resíduos zeram",
+     "O p-valor melhora"
+    ],
+    "c": 0,
+    "who": "huginn",
+    "e": "O modelo só foi 'visto' dentro da faixa amostrada; além dela, é especulação."
+   },
+   {
+    "t": "Adicionar muitos preditores a um modelo tende a:",
+    "o": [
+     "Sempre melhorar a previsão em novos dados",
+     "Aumentar o R² na amostra, mas arriscar overfitting",
+     "Reduzir o R² na amostra",
+     "Eliminar a multicolinearidade"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "O R² nunca cai ao incluir preditores; por isso olhe o R² ajustado e valide fora da amostra."
+   },
+   {
+    "t": "O R² ajustado difere do R² porque:",
+    "o": [
+     "Penaliza a inclusão de preditores que pouco contribuem",
+     "É sempre maior que o R²",
+     "Ignora o tamanho da amostra",
+     "Mede causalidade"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Ajuda a comparar modelos com números diferentes de preditores."
+   },
+   {
+    "t": "Um ponto de alta alavancagem (leverage) é aquele que:",
+    "o": [
+     "Tem desfecho exatamente na média",
+     "Tem valores extremos nos preditores, podendo influenciar muito a reta",
+     "Está sempre no centro da nuvem",
+     "Nunca afeta o modelo"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "A distância de Cook combina alavancagem e resíduo para sinalizar pontos influentes."
+   },
+   {
+    "t": "Na regressão logística, exponenciar um coeficiente fornece:",
+    "o": [
+     "Uma razão de chances (odds ratio)",
+     "Uma diferença de médias",
+     "O valor do R²",
+     "O erro-padrão"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "OR>1 indica aumento na chance do desfecho por unidade do preditor."
+   },
+   {
+    "t": "Um intervalo de credibilidade bayesiano de 95% permite dizer:",
+    "o": [
+     "Que P(dados|H0) é 0,95",
+     "Que há 95% de probabilidade de o parâmetro estar no intervalo, dado o modelo e o prior",
+     "Que o p<0,05",
+     "Nada sobre o parâmetro"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "É justamente a interpretação probabilística que muitos atribuem, erroneamente, ao IC frequentista."
+   },
+   {
+    "t": "O fator de Bayes quantifica:",
+    "o": [
+     "O quanto os dados favorecem uma hipótese sobre outra",
+     "A probabilidade de erro tipo I",
+     "O R² ajustado",
+     "O grau de multicolinearidade"
+    ],
+    "c": 0,
+    "who": "muninn",
+    "e": "Diferente do p, pode acumular evidência a favor da hipótese nula — não só contra."
+   },
+   {
+    "t": "ThorMento celebra uma correlação forte entre venda de sorvete e afogamentos. Odin Dinho aponta:",
+    "o": [
+     "Causalidade direta provada",
+     "Uma provável variável confundidora (o calor do verão) — correlação espúria",
+     "Erro no cálculo do r",
+     "Falta de normalidade"
+    ],
+    "c": 1,
+    "who": "huginn",
+    "e": "Sem controlar o confundidor, a associação não sustenta qualquer afirmação causal."
+   }
+  ]
+ }
 ];
 
 /* ---------- 2. PARÂMETROS DO MOTOR (ajuste o "ritmo" aqui) ---------- */
@@ -641,7 +2037,11 @@ function abrirQuestao(){
   const reinoId = escolherReino();
   const reino = REINOS.find(x=>x.id===reinoId);
   const r = state.reinos[reinoId];
-  const q = reino.q[ r.qIdx % reino.q.length ];
+  const baseQ = reino.q[ r.qIdx % reino.q.length ];
+  // embaralha as alternativas (Fisher-Yates) para a posição da correta nunca vazar
+  const ordem = baseQ.o.map((_,i)=>i);
+  for(let i=ordem.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ordem[i],ordem[j]]=[ordem[j],ordem[i]];}
+  const q = {...baseQ, o: ordem.map(i=>baseQ.o[i]), c: ordem.indexOf(baseQ.c)};
   cur = {reinoId, reino, q, sel:null, answered:false};
   pintarQuestao();
   $("#qOverlay").classList.add("show");
